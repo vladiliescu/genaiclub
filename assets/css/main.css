@@ -68,7 +68,6 @@ kbd { font: 600 11px var(--mono); padding: 2px 6px; border-radius: 5px; backgrou
   font: 700 clamp(46px, 7vw, 104px)/.92 var(--display); letter-spacing: -.045em; margin: 20px 0 24px; color: #fff;
 }
 .hero h1 .tld { color: var(--yellow); }
-.hero h1 .cursor { display: inline-block; width: .5em; height: .82em; background: var(--yellow); vertical-align: -.04em; margin-left: .06em; animation: blink 1.05s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .typed { min-height: 3.4em; color: var(--fg-2); max-width: 62ch; font-size: 16px; }
 .typed .c { display: inline-block; width: 9px; height: 1.1em; background: var(--fg-2); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
