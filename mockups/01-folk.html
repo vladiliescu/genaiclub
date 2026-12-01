@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAIClub.ro · Romanian GenAI Hub</title>
+<meta name="description" content="A Romanian community for practical Generative AI: meetups, recordings, agendas and speakers.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5efe1;
+    --paper-2: #ece3cc;
+    --paper-3: #e3d7b8;
+    --ink: #22243a;
+    --ink-2: #4a4c63;
+    --ink-3: #7a7b8c;
+    --red: #c0282d;
+    --blue: #1e4fa3;
+    --yellow: #f0b323;
+    --green: #2f6b45;
+    --rust: #c44700;
+    --olive: #b0a565;
+    --radius: 18px;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 400 17px/1.6 var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #fbe7c6 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, #efe6d2 0%, transparent 60%),
+      var(--paper);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+  .serif { font-family: var(--serif); }
+  .muted { color: var(--ink-3); }
+  .eyebrow {
+    font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--rust);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+
+  /* stitched decorations, generated in JS */
+  .band { height: 54px; background: var(--stitch-band) repeat-x center / auto 54px; }
+  .band.small { height: 30px; background-size: auto 30px; opacity: .9; }
+  .glyph { width: 46px; height: 46px; background: center / contain no-repeat; flex: none; }
+  .glyph.winter { background-image: var(--g-winter); }
+  .glyph.spring { background-image: var(--g-spring); }
+  .glyph.summer { background-image: var(--g-summer); }
+
+  /* buttons */
+  .btn {
+    --bg: var(--ink); --fg: var(--paper);
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+    background: var(--bg); color: var(--fg); text-decoration: none; font-weight: 600; font-size: 15px;
+    border: 1.5px solid var(--bg); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 -2px var(--red); }
+  .btn.ghost { --bg: transparent; --fg: var(--ink); border-color: var(--ink); }
+  .btn.red { --bg: var(--red); --fg: #fff; }
+  .btn.light { --bg: var(--paper); --fg: var(--ink); }
+  .btn.sm { padding: 8px 14px; font-size: 13.5px; }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--paper-3);
+  }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 42px; height: 42px; }
+  .brand b { font: 600 22px/1 var(--serif); letter-spacing: -.01em; }
+  .brand b span { color: var(--red); }
+  .nav nav { display: flex; gap: 22px; margin-left: auto; }
+  .nav nav a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--ink-2); }
+  .nav nav a:hover { color: var(--red); }
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .lang button { all: unset; cursor: pointer; padding: 6px 11px; font: 600 12px/1 var(--sans); letter-spacing: .08em; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero h1 {
+    font: 600 clamp(48px, 6.4vw, 92px)/.95 var(--serif); letter-spacing: -.03em; margin: 22px 0 24px;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--red); }
+  .hero .lead { font-size: 20px; color: var(--ink-2); max-width: 34ch; margin: 0 0 32px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stats { display: flex; gap: 36px; margin-top: 44px; padding-top: 28px; border-top: 1.5px dashed var(--paper-3); }
+  .stats div b { display: block; font: 600 40px/1 var(--serif); }
+  .stats div span { font-size: 13px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .12em; }
+  .art-frame { position: relative; justify-self: end; width: min(100%, 460px); }
+  .arch {
+    aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; overflow: hidden;
+    border: 12px solid var(--paper); outline: 2px solid var(--ink); box-shadow: 18px 22px 0 var(--paper-3);
+  }
+  .arch img { width: 100%; height: 100%; object-fit: cover; }
+  .stamp {
+    position: absolute; left: -54px; bottom: 42px; width: 150px; height: 150px; border-radius: 50%;
+    background: var(--yellow); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(34,36,58,.18);
+  }
+  .stamp svg { position: absolute; inset: 0; animation: spin 26s linear infinite; }
+  .stamp img { width: 64px; height: 64px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  section { padding: 84px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .section-head h2 { font: 600 clamp(36px, 4.4vw, 60px)/1 var(--serif); letter-spacing: -.02em; margin: 14px 0 0; }
+  .section-head h2 em { font-style: italic; font-weight: 400; color: var(--blue); }
+  .section-head p { max-width: 46ch; color: var(--ink-2); margin: 0; }
+
+  /* next event */
+  .next {
+    background: var(--ink); color: var(--paper); border-radius: 28px; overflow: hidden; position: relative;
+    display: grid; grid-template-columns: 1.2fr 1fr;
+  }
+  .next .band { position: absolute; top: 0; left: 0; right: 0; height: 30px; background-size: auto 30px; opacity: .95; }
+  .next .body { padding: 70px 56px 52px; }
+  .next h3 { font: 600 clamp(36px, 4vw, 56px)/1 var(--serif); margin: 14px 0 16px; letter-spacing: -.02em; }
+  .next .eyebrow { color: var(--yellow); }
+  .next p { color: #d6d3c8; max-width: 48ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 22px 0 30px; font-weight: 500; }
+  .meta span { display: inline-flex; gap: 8px; align-items: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    font: 600 12px/1.3 var(--sans); letter-spacing: .04em; border: 1.5px solid currentColor;
+  }
+  .chip.dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .next .side { position: relative; padding: 70px 48px 52px; display: flex; flex-direction: column; justify-content: center; gap: 28px;
+    background: linear-gradient(180deg, rgba(245,239,225,.04), rgba(245,239,225,.09)); }
+  .next .side img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; mix-blend-mode: screen; }
+  .countdown { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .countdown div { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 16px 6px 12px; text-align: center; }
+  .countdown b { display: block; font: 600 44px/1 var(--serif); font-variant-numeric: tabular-nums; }
+  .countdown span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+
+  .upcoming-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; margin-top: 28px; }
+  .up-card {
+    border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px; background: #fffaf0;
+    display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: start;
+  }
+  .date-tile { border-radius: 12px; background: var(--red); color: #fff; text-align: center; padding: 10px 4px 8px; }
+  .date-tile b { display: block; font: 600 34px/1 var(--serif); }
+  .date-tile span { font: 600 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .up-card h4 { font: 600 26px/1.1 var(--serif); margin: 2px 0 8px; }
+  .up-card p { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+  .luma-card {
+    border-radius: var(--radius); background: #fffaf0; padding: 18px; position: relative;
+    outline: 2px dashed var(--olive); outline-offset: -9px;
+  }
+  .luma-card header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 14px; }
+  .luma-card header b { font: 600 20px/1 var(--serif); }
+  .luma-card iframe { border-radius: 12px; background: #fff; display: block; }
+
+  /* archive */
+  .archive { display: grid; gap: 26px; }
+  .ev {
+    display: grid; grid-template-columns: 150px 260px 1fr; gap: 34px; padding: 34px; border-radius: 26px;
+    background: #fffaf0; border: 1px solid var(--paper-3); position: relative;
+  }
+  .ev:nth-child(even) { background: #fbf4e4; }
+  .ev .when { display: flex; flex-direction: column; gap: 14px; }
+  .ev .when b { font: 600 56px/.9 var(--serif); letter-spacing: -.03em; }
+  .ev .when span { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; color: var(--ink-2); }
+  .ev .pic { border-radius: 130px 130px 16px 16px; overflow: hidden; aspect-ratio: 4/5; border: 2px solid var(--ink); }
+  .ev .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .ev:hover .pic img { transform: scale(1.05); }
+  .ev h3 { font: 600 clamp(28px, 2.8vw, 40px)/1.05 var(--serif); margin: 10px 0 12px; letter-spacing: -.015em; }
+  .ev .summary { color: var(--ink-2); margin: 0 0 16px; max-width: 62ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .tags li { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+  .ev .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  details.agenda { margin-top: 22px; border-top: 1.5px dashed var(--paper-3); padding-top: 14px; }
+  details.agenda summary {
+    cursor: pointer; font: 600 14px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
+    list-style: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  details.agenda summary::-webkit-details-marker { display: none; }
+  details.agenda summary::after { content: "+"; font-size: 20px; transition: transform .2s; }
+  details[open].agenda summary::after { transform: rotate(45deg); }
+  .ag-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 2px; }
+  .ag { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--paper-2); }
+  .ag:last-child { border: 0; }
+  .ag-time { font: 600 14px/1.5 var(--sans); font-variant-numeric: tabular-nums; color: var(--rust); }
+  .ag strong { font: 600 18px/1.3 var(--serif); }
+  .ag em { display: block; font-family: var(--serif); color: var(--ink-2); }
+  .ag.break strong { font: 500 15px/1.5 var(--sans); color: var(--ink-3); }
+  .ag p { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); max-width: 70ch; }
+  .who { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .who img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-right: -14px; }
+  .who img:last-of-type { margin-right: 0; }
+  .jump { all: unset; cursor: pointer; margin-left: 10px; font: 600 12px/1 var(--sans); color: var(--red); padding: 4px 9px; border: 1.5px solid var(--red); border-radius: 999px; }
+  .jump:hover { background: var(--red); color: #fff; }
+
+  /* recordings */
+  .rec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .rec { background: #fffaf0; border-radius: 22px; padding: 14px; border: 1px solid var(--paper-3); }
+  .player { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: var(--ink); }
+  .player img { width: 100%; height: 100%; object-fit: cover; }
+  .player .play {
+    all: unset; cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(180deg, transparent 50%, rgba(34,36,58,.55));
+  }
+  .player .play i {
+    width: 76px; height: 76px; border-radius: 50%; background: var(--paper); display: grid; place-items: center;
+    box-shadow: 0 0 0 8px rgba(245,239,225,.35); transition: transform .2s;
+  }
+  .player .play:hover i { transform: scale(1.08); }
+  .player .play i::before { content: ""; border-left: 22px solid var(--red); border-block: 13px solid transparent; margin-left: 6px; }
+  .player .dur { position: absolute; right: 12px; bottom: 12px; background: var(--ink); color: var(--paper); font: 600 12px/1 var(--sans); padding: 6px 9px; border-radius: 8px; }
+  .rec .info { padding: 16px 8px 6px; }
+  .rec .info h4 { margin: 4px 0 6px; font: 600 24px/1.15 var(--serif); }
+  .rec .chapters { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 4px; }
+  .rec .chapters button { all: unset; cursor: pointer; display: flex; gap: 12px; font-size: 14.5px; padding: 6px 8px; border-radius: 8px; width: calc(100% - 16px); }
+  .rec .chapters button:hover { background: var(--paper-2); }
+  .rec .chapters span { font-variant-numeric: tabular-nums; color: var(--red); font-weight: 600; min-width: 52px; }
+
+  /* speakers */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 34px 26px; }
+  .person { text-align: center; }
+  .ring {
+    width: 168px; aspect-ratio: 1; margin: 0 auto 16px; border-radius: 50%; padding: 6px;
+    background: conic-gradient(var(--blue) 0 33%, var(--yellow) 0 66%, var(--red) 0);
+    transition: transform .4s ease;
+  }
+  .person:hover .ring { transform: rotate(-8deg) scale(1.03); }
+  .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 5px solid var(--paper); }
+  .person h4 { margin: 0; font: 600 21px/1.2 var(--serif); }
+  .person p { margin: 4px 0 8px; font-size: 14px; color: var(--ink-2); }
+  .person small { font-weight: 600; color: var(--rust); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: start; }
+  .about .text p:first-child::first-letter {
+    float: left; font: 600 92px/.8 var(--serif); color: var(--red); margin: 8px 12px 0 0;
+  }
+  .about .text p { font-size: 19px; color: var(--ink-2); }
+  .beads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .beads span { padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; border: 2px solid var(--ink); background: #fffaf0; }
+  .beads span:nth-child(3n+1) { border-color: var(--red); color: var(--red); }
+  .beads span:nth-child(3n+2) { border-color: var(--blue); color: var(--blue); }
+  .mandala { border-radius: 26px; overflow: hidden; aspect-ratio: 16/10; border: 2px solid var(--ink); box-shadow: -18px 18px 0 var(--yellow); }
+  .mandala img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* cfp */
+  .cfp {
+    display: grid; grid-template-columns: .8fr 1.2fr; border-radius: 28px; overflow: hidden; background: var(--red); color: #fff;
+  }
+  .cfp img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
+  .cfp .body { padding: 64px 56px; }
+  .cfp h2 { font: 600 clamp(36px, 4vw, 56px)/1 var(--serif); margin: 14px 0 18px; letter-spacing: -.02em; }
+  .cfp .eyebrow { color: var(--yellow); }
+  .cfp ul { padding: 0; list-style: none; display: grid; gap: 10px; margin: 24px 0 32px; }
+  .cfp li { display: flex; gap: 12px; align-items: baseline; }
+  .cfp li::before { content: "✕"; color: var(--yellow); font-weight: 700; }
+
+  footer { background: var(--ink); color: #d6d3c8; padding: 0 0 40px; margin-top: 40px; }
+  footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-top: 56px; }
+  footer h5 { color: var(--paper); font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 16px; }
+  footer a { display: block; text-decoration: none; padding: 4px 0; color: #d6d3c8; }
+  footer a:hover { color: var(--yellow); }
+  footer .brand b { color: var(--paper); }
+  footer .fine { margin-top: 48px; padding-top: 20px; border-top: 1px solid #3a3c55; display: flex; justify-content: space-between; font-size: 13px; color: #9c9aa6; }
+
+  @media (max-width: 980px) {
+    .hero .wrap, .next, .upcoming-grid, .about, .cfp { grid-template-columns: 1fr; }
+    .art-frame { justify-self: center; }
+    .ev { grid-template-columns: 1fr; }
+    .ev .pic { max-width: 260px; }
+    .rec-grid { grid-template-columns: 1fr; }
+    .nav nav { display: none; }
+    footer .grid { grid-template-columns: 1fr 1fr; }
+    .stamp { left: -10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><b>GenAIClub<span>.ro</span></b></a>
+    <nav>
+      <a href="#events" data-i18n="nav_events">Events</a>
+      <a href="#archive" data-i18n="nav_archive">Archive</a>
+      <a href="#recordings" data-i18n="nav_recordings">Recordings</a>
+      <a href="#people" data-i18n="nav_people">Speakers</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="ro" aria-pressed="false">RO</button>
+    </div>
+    <a class="btn sm red" href="#cfp" data-i18n="nav_cfp">Propose a talk</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-i18n="hero_kicker">Romanian GenAI Hub · since 2024</span>
+        <h1 data-i18n-html="hero_title">Generative AI, <em>woven</em> by a Romanian community.</h1>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <div class="ctas">
+          <a class="btn" id="hero-luma" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="cta_luma">Follow on Luma</span></a>
+          <a class="btn ghost" href="#recordings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-i18n="cta_watch">Watch the recordings</span></a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="art-frame">
+        <div class="arch"><img src="assets/img/art-folk-woman.jpg" alt="Folk-art illustration blending a Romanian traditional portrait with circuitry"></div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+            <text font-family="Instrument Sans" font-weight="700" font-size="12.5" letter-spacing="3.2" fill="#22243a"><textPath href="#circ">GENAICLUB.RO · IAȘI · ONLINE · SINCE 2024 ·</textPath></text></svg>
+          <img src="assets/img/logo.png" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow" data-i18n="next_kicker">Next gathering</span><h2 data-i18n-html="next_title">Pull up a <em>chair</em>.</h2></div>
+        <p data-i18n="next_lead">Every edition is free, practical and recorded where possible. Registration happens on Luma.</p>
+      </div>
+      <div id="next"></div>
+      <div class="upcoming-grid">
+        <div id="upcoming-list" style="display:grid;gap:20px;align-content:start"></div>
+        <div class="luma-card">
+          <header><b data-i18n="luma_live">Live from Luma</b><a class="btn sm ghost" id="luma-link" target="_blank" rel="noopener" data-i18n="luma_open">Open calendar ↗</a></header>
+          <div id="luma-embed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow" data-i18n="arch_kicker">The archive</span><h2 data-i18n-html="arch_title">Every edition, <em>so far</em>.</h2></div>
+        <p data-i18n="arch_lead">Descriptions, agendas and talk abstracts for every meetup, with links to the full recordings.</p>
+      </div>
+      <div class="archive" id="archive-list"></div>
+    </div>
+  </section>
+
+  <div class="band small" aria-hidden="true"></div>
+
+  <section id="recordings">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow" data-i18n="rec_kicker">Recordings</span><h2 data-i18n-html="rec_title">Watch it <em>back</em>.</h2></div>
+        <p><span data-i18n="rec_lead">Full livestreams, with chapters for each talk.</span> <a href="#" id="yt-link" target="_blank" rel="noopener">youtube.com/@GenAIClub ↗</a></p>
+      </div>
+      <div class="rec-grid" id="rec-grid"></div>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow" data-i18n="ppl_kicker">The people</span><h2 data-i18n-html="ppl_title">Speakers who <em>showed</em> their work.</h2></div>
+        <p data-i18n="ppl_lead">Microsoft MVPs and practitioners sharing what they've actually built.</p>
+      </div>
+      <div class="people" id="people-grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow" data-i18n="about_kicker">About the club</span>
+        <div class="section-head" style="margin-bottom:24px"><h2 data-i18n-html="about_title">Practical, <em>never</em> hype.</h2></div>
+        <div class="text"><p data-i18n="about_short"></p><p data-i18n="about_long"></p></div>
+        <div class="beads" id="beads"></div>
+      </div>
+      <div class="mandala"><img src="assets/img/art-folk-mandala.jpg" alt="Romanian folk-pattern mandala with circuit motifs"></div>
+    </div>
+  </section>
+
+  <section id="cfp">
+    <div class="wrap">
+      <div class="cfp">
+        <img src="assets/img/art-folk-summer.jpg" alt="Romanian summer folk-art illustration">
+        <div class="body">
+          <span class="eyebrow" data-i18n="cfp_kicker">Call for speakers</span>
+          <h2 data-i18n="cfp_title">Have something real to show?</h2>
+          <p data-i18n="cfp_lead">We're always looking for practitioners: demos, war stories and lessons learned building with Generative AI.</p>
+          <ul>
+            <li data-i18n="cfp_1">30-minute talks or live demos, online or in Iași</li>
+            <li data-i18n="cfp_2">Real projects and honest lessons, blunders welcome</li>
+            <li data-i18n="cfp_3">Slides & code shared with attendees afterwards</li>
+          </ul>
+          <a class="btn light" id="cfp-link" target="_blank" rel="noopener" data-i18n="cfp_btn">Get in touch on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="band small" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><b>GenAIClub<span style="color:var(--yellow)">.ro</span></b></a>
+        <p style="max-width:34ch" data-i18n="about_short"></p>
+      </div>
+      <div><h5 data-i18n="f_community">Community</h5><a id="f-luma" target="_blank" rel="noopener">Luma</a><a id="f-yt" target="_blank" rel="noopener">YouTube</a><a id="f-li" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><h5 data-i18n="f_explore">Explore</h5><a href="#events" data-i18n="nav_events">Events</a><a href="#archive" data-i18n="nav_archive">Archive</a><a href="#recordings" data-i18n="nav_recordings">Recordings</a><a href="#people" data-i18n="nav_people">Speakers</a></div>
+      <div><h5 data-i18n="f_get">Get involved</h5><a href="#cfp" data-i18n="nav_cfp">Propose a talk</a><a href="#cfp" data-i18n="f_host">Host an edition</a><a href="#about" data-i18n="f_coc">Code of conduct</a></div>
+    </div>
+    <div class="fine"><span>© <span id="year"></span> GenAIClub.ro · Romanian GenAI Hub</span><span data-i18n="f_made">Made with care in Iași</span></div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/genai.js"></script>
+<script>
+  /* ---------- cross-stitch motifs ---------- */
+  const PALETTE = { R: "#c0282d", K: "#22243a", Y: "#f0b323", B: "#1e4fa3", G: "#2f6b45", O: "#c44700" };
+  function stitch(map, cell = 6, sw = 1.7) {
+    const h = map.length, w = map[0].length;
+    let s = "";
+    map.forEach((row, y) => [...row].forEach((ch, x) => {
+      const c = PALETTE[ch]; if (!c) return;
+      const x0 = x * cell + 1, y0 = y * cell + 1, d = cell - 2;
+      s += `<path d="M${x0} ${y0}l${d} ${d}M${x0 + d} ${y0}l-${d} ${d}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }));
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * cell}" height="${h * cell}" viewBox="0 0 ${w * cell} ${h * cell}">${s}</svg>`)}")`;
+  }
+  const motifs = {
+    band: ["......R.....", ".....RKR....", "....RKYKR...", "...RKY.YKR..", "KKRKY.B.YKRK", "...RKY.YKR..", "....RKYKR...", ".....RKR....", "......R....."],
+    winter: ["....B....", ".B..B..B.", "..B.B.B..", "...BBB...", "BBBBKBBBB", "...BBB...", "..B.B.B..", ".B..B..B.", "....B...."],
+    summer: ["Y...Y...Y", ".Y..Y..Y.", "..YYYYY..", "..YRRRY..", "YYYRKRYYY", "..YRRRY..", "..YYYYY..", ".Y..Y..Y.", "Y...Y...Y"],
+    spring: ["..R...R..", ".RRR.RRR.", "..RR.RR..", "...RRR...", "....G....", ".G..G..G.", "..G.G.G..", "...GGG...", "....G...."],
+  };
+  const root = document.documentElement.style;
+  root.setProperty("--stitch-band", stitch(motifs.band));
+  ["winter", "summer", "spring"].forEach((k) => root.setProperty(`--g-${k}`, stitch(motifs[k])));
+
+  /* ---------- i18n ---------- */
+  const D = G.data;
+  const T = {
+    en: {
+      nav_events: "Events", nav_archive: "Archive", nav_recordings: "Recordings", nav_people: "Speakers", nav_about: "About", nav_cfp: "Propose a talk",
+      hero_kicker: "Romanian GenAI Hub · since 2024", hero_title: "Generative AI, <em>woven</em> by a Romanian community.", hero_lead: D.about.short,
+      cta_luma: "Follow on Luma", cta_watch: "Watch the recordings",
+      s_events: "Editions", s_hours: "Hours recorded", s_speakers: "Speakers", s_talks: "Talks",
+      next_kicker: "Next gathering", next_title: "Pull up a <em>chair</em>.", next_lead: "Every edition is free, practical and recorded where possible. Registration happens on Luma.",
+      cd: ["days", "hours", "min", "sec"], add_cal: "Add to calendar", notify: "Get notified on Luma", register: "Register on Luma",
+      luma_live: "Live from Luma", luma_open: "Open calendar ↗",
+      arch_kicker: "The archive", arch_title: "Every edition, <em>so far</em>.", arch_lead: "Descriptions, agendas and talk abstracts for every meetup, with links to the full recordings.",
+      watch: "Watch recording", agenda: "Agenda & abstracts", on_luma: "Event page", not_rec: "In person · not recorded", went: "attended",
+      rec_kicker: "Recordings", rec_title: "Watch it <em>back</em>.", rec_lead: "Full livestreams, with chapters for each talk.",
+      ppl_kicker: "The people", ppl_title: "Speakers who <em>showed</em> their work.", ppl_lead: "Microsoft MVPs and practitioners sharing what they've actually built.", talks: (n) => `${n} talk${n === 1 ? "" : "s"}`, host: "Host",
+      about_kicker: "About the club", about_title: "Practical, <em>never</em> hype.", about_short: D.about.short, about_long: D.about.long,
+      cfp_kicker: "Call for speakers", cfp_title: "Have something real to show?", cfp_lead: "We're always looking for practitioners: demos, war stories and lessons learned building with Generative AI.",
+      cfp_1: "30-minute talks or live demos, online or in Iași", cfp_2: "Real projects and honest lessons, blunders welcome", cfp_3: "Slides & code shared with attendees afterwards", cfp_btn: "Get in touch on LinkedIn",
+      f_community: "Community", f_explore: "Explore", f_get: "Get involved", f_host: "Host an edition", f_coc: "Code of conduct", f_made: "Made with care in Iași",
+      online: "Online", tbc: "TBC",
+    },
+    ro: {
+      nav_events: "Evenimente", nav_archive: "Arhivă", nav_recordings: "Înregistrări", nav_people: "Speakeri", nav_about: "Despre", nav_cfp: "Propune o prezentare",
+      hero_kicker: "Comunitatea românească de GenAI · din 2024", hero_title: "AI generativ, <em>țesut</em> de o comunitate românească.", hero_lead: D.about.short_ro,
+      cta_luma: "Urmărește pe Luma", cta_watch: "Vezi înregistrările",
+      s_events: "Ediții", s_hours: "Ore înregistrate", s_speakers: "Speakeri", s_talks: "Prezentări",
+      next_kicker: "Următoarea întâlnire", next_title: "Trage-ți un <em>scaun</em>.", next_lead: "Fiecare ediție e gratuită, practică și, pe cât posibil, înregistrată. Înscrierile se fac pe Luma.",
+      cd: ["zile", "ore", "min", "sec"], add_cal: "Adaugă în calendar", notify: "Primește notificări pe Luma", register: "Înscrie-te pe Luma",
+      luma_live: "Direct din Luma", luma_open: "Deschide calendarul ↗",
+      arch_kicker: "Arhiva", arch_title: "Toate edițiile, <em>până acum</em>.", arch_lead: "Descrieri, agende și rezumate pentru fiecare întâlnire, cu link către înregistrările complete.",
+      watch: "Vezi înregistrarea", agenda: "Agendă și rezumate", on_luma: "Pagina evenimentului", not_rec: "Fizic · neînregistrat", went: "participanți",
+      rec_kicker: "Înregistrări", rec_title: "Revezi <em>totul</em>.", rec_lead: "Transmisiuni complete, cu capitole pentru fiecare prezentare.",
+      ppl_kicker: "Oamenii", ppl_title: "Speakeri care și-au <em>arătat</em> munca.", ppl_lead: "Microsoft MVP și practicieni care arată ce au construit cu adevărat.", talks: (n) => `${n} ${n === 1 ? "prezentare" : "prezentări"}`, host: "Gazdă",
+      about_kicker: "Despre club", about_title: "Practic, <em>fără</em> hype.", about_short: D.about.short_ro, about_long: D.about.long_ro,
+      cfp_kicker: "Apel pentru speakeri", cfp_title: "Ai ceva real de arătat?", cfp_lead: "Căutăm mereu practicieni: demo-uri, povești din producție și lecții învățate construind cu AI generativ.",
+      cfp_1: "Prezentări de 30 de minute sau demo-uri live, online sau în Iași", cfp_2: "Proiecte reale și lecții sincere, gafele sunt binevenite", cfp_3: "Slide-urile și codul ajung la participanți după eveniment", cfp_btn: "Scrie-ne pe LinkedIn",
+      f_community: "Comunitate", f_explore: "Explorează", f_get: "Implică-te", f_host: "Găzduiește o ediție", f_coc: "Cod de conduită", f_made: "Făcut cu grijă în Iași",
+      online: "Online", tbc: "de confirmat",
+    },
+  };
+  let lang = localStorage.getItem("genai-lang") || "en";
+  const t = (k) => T[lang][k];
+  const locale = () => (lang === "ro" ? "ro-RO" : "en-GB");
+  const esc = G.esc;
+
+  /* ---------- render ---------- */
+  const avatars = (ids) => ids.map((id) => `<img src="${G.speaker(id).photo}" alt="">`).join("");
+  const agendaHtml = (e) => `<ol class="ag-list">${e.agenda.map((a) => `
+      <li class="ag ${a.kind || ""}">
+        <span class="ag-time">${a.start ? `${a.start}–${a.end}` : "◆"}</span>
+        <div>
+          <strong>${esc(a.title)}</strong>${a.subtitle ? `<em>${esc(a.subtitle)}</em>` : ""}
+          ${a.speakers ? `<div class="who">${avatars(a.speakers)}<span>${esc(G.names(a.speakers, "name"))}${a.note ? ` <span class="muted">${esc(a.note)}</span>` : ""}</span>
+            ${a.t != null && e.recording ? `<button class="jump" data-play="${e.recording.youtube}" data-t="${a.t}" data-into="#rec-${e.id}">▶ ${G.clock(a.t)}</button>` : ""}</div>` : ""}
+          ${a.abstract ? `<p>${esc(a.abstract)}</p>` : ""}
+        </div>
+      </li>`).join("")}</ol>`;
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+
+    const s = G.stats();
+    document.getElementById("stats").innerHTML = [[s.events, t("s_events")], [s.talks, t("s_talks")], [s.hours, t("s_hours")], [s.speakers, t("s_speakers")]]
+      .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+    const [next, ...later] = G.upcoming();
+    if (next) {
+      const p = G.parts(next.start_at, locale());
+      document.getElementById("next").innerHTML = `
+        <article class="next">
+          <div class="band"></div>
+          <div class="body">
+            <span class="eyebrow">${esc(next.edition)} · ${esc(next.kicker)}</span>
+            <h3>${esc(next.name)}</h3>
+            <p>${esc(next.summary)}</p>
+            <div class="meta">
+              <span>📅 ${G.longDate(next.start_at, locale())}</span>
+              <span>🕕 ${p.time} ${p.tz}</span>
+              <span>📍 ${esc(G.where(next))}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <a class="btn light" ${G.registerAttrs(next)}>${next.api_id ? t("register") : t("notify")}</a>
+              <button class="btn ghost" style="--fg:var(--paper);border-color:var(--paper)" data-ics="${next.id}">${t("add_cal")}</button>
+              ${next.status ? `<span class="chip dot" style="color:var(--yellow)">${esc(next.status)}</span>` : ""}
+            </div>
+          </div>
+          <div class="side">
+            <img class="bg" src="${next.art}" alt="">
+            <div class="glyph ${next.season}" style="position:relative;width:64px;height:64px;background-color:var(--paper);border-radius:14px;background-size:70%"></div>
+            <div class="countdown" id="cd"></div>
+          </div>
+        </article>`;
+      clearInterval(window.__cd);
+      window.__cd = G.tick(() => {
+        const c = G.countdown(next.start_at), L = t("cd");
+        document.getElementById("cd").innerHTML = [c.days, c.hours, c.minutes, c.seconds]
+          .map((n, i) => `<div><b>${String(n).padStart(2, "0")}</b><span>${L[i]}</span></div>`).join("");
+      });
+    }
+    document.getElementById("upcoming-list").innerHTML = later.map((e) => {
+      const p = G.parts(e.start_at, locale());
+      return `<article class="up-card">
+        <div class="date-tile"><b>${p.day}</b><span>${p.m} ${p.y}</span></div>
+        <div><span class="eyebrow" style="font-size:11px">${esc(e.edition)}${e.placeholder ? ` · ${t("tbc")}` : ""}</span>
+          <h4>${esc(e.name)}</h4><p>${esc(e.summary)}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" ${G.registerAttrs(e)}>${t("notify")}</a><button class="btn sm ghost" data-ics="${e.id}">${t("add_cal")}</button></div>
+        </div></article>`;
+    }).join("");
+
+    document.getElementById("archive-list").innerHTML = G.past().map((e) => {
+      const p = G.parts(e.start_at, locale());
+      return `<article class="ev" id="ev-${e.id}">
+        <div class="when"><div class="glyph ${e.season}"></div><b>${p.d}</b><span>${p.month}<br>${p.y}</span><span class="muted" style="font-weight:500;letter-spacing:0;text-transform:none">${esc(G.where(e))}</span></div>
+        <div class="pic"><img src="${e.art}" alt="" loading="lazy"></div>
+        <div>
+          <span class="eyebrow">${esc(e.edition)} · ${esc(e.kicker)}</span>
+          <h3>${esc(e.name)}</h3>
+          <p class="summary">${esc(e.summary)}</p>
+          <ul class="tags">${e.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <div class="actions">
+            ${e.recording ? `<button class="btn sm red" data-play="${e.recording.youtube}" data-into="#rec-${e.id}">▶ ${t("watch")} · ${G.duration(e.recording.minutes)}</button>` : `<span class="chip" style="color:var(--ink-3)">${t("not_rec")}</span>`}
+            ${e.url ? `<a class="btn sm ghost" href="${e.url}" target="_blank" rel="noopener">${t("on_luma")} ↗</a>` : ""}
+            ${e.guest_count ? `<span class="muted" style="font-size:14px">${e.guest_count} ${t("went")}</span>` : ""}
+          </div>
+          <details class="agenda"><summary>${t("agenda")}</summary>${agendaHtml(e)}</details>
+        </div>
+      </article>`;
+    }).join("");
+
+    document.getElementById("rec-grid").innerHTML = G.recorded().map((e) => `
+      <article class="rec">
+        <div class="player" data-player id="rec-${e.id}">
+          <img src="${G.ytThumb(e.recording.youtube)}" alt="" loading="lazy">
+          <button class="play" data-play="${e.recording.youtube}" aria-label="Play ${esc(e.name)}"><i></i></button>
+          <span class="dur">${G.duration(e.recording.minutes)}</span>
+        </div>
+        <div class="info">
+          <span class="eyebrow" style="font-size:11px">${esc(e.edition)} · ${G.shortDate(e.start_at, locale())}</span>
+          <h4>${esc(e.name)}</h4>
+          ${e.agenda.some((a) => a.t != null)
+            ? `<ul class="chapters">${e.agenda.filter((a) => a.t != null && a.speakers).map((a) => `<li><button data-play="${e.recording.youtube}" data-t="${a.t}" data-into="#rec-${e.id}"><span>${G.clock(a.t)}</span>${esc(a.title)}</button></li>`).join("")}</ul>`
+            : `<p class="muted" style="margin:6px 0 0;font-size:14.5px">${G.talks(e).map((a) => esc(G.names(a.speakers))).join(" · ")}</p>`}
+        </div>
+      </article>`).join("");
+
+    document.getElementById("people-grid").innerHTML = G.allSpeakers().map((sp) => `
+      <div class="person">
+        <div class="ring"><img src="${sp.photo}" alt="${esc(sp.name)}" loading="lazy"></div>
+        <h4>${esc(sp.name)}</h4><p>${esc(sp.title)}</p>
+        <small>${sp.host ? `${t("host")} · ` : ""}${t("talks")(sp.talks.length)}</small>
+      </div>`).join("");
+
+    document.getElementById("beads").innerHTML = D.about.topics.map((x) => `<span>${esc(x)}</span>`).join("");
+  }
+
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang; localStorage.setItem("genai-lang", lang); render();
+  }));
+
+  const L = G.links;
+  [["hero-luma", L.luma], ["luma-link", L.luma], ["f-luma", L.luma], ["yt-link", L.youtube], ["f-yt", L.youtube], ["f-li", L.linkedin], ["cfp-link", L.linkedin]]
+    .forEach(([id, href]) => (document.getElementById(id).href = href));
+  document.getElementById("luma-embed").innerHTML = G.lumaEmbed(420);
+  document.getElementById("year").textContent = new Date().getFullYear();
+  render();
+  G.init();
+</script>
+</body>
+</html>

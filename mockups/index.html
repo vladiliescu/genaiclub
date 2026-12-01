@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAIClub.ro · 5 mockups</title>
+<link rel="icon" href="assets/img/logo.png">
+<style>
+  :root { --bg:#2B2D42; --ink:#F0F3BD; --mute:#8D99AE; --gold:#B0A565; --rust:#C44700; --line:rgba(240,243,189,.14); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Inter, sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1280px; margin:0 auto; padding:48px 28px 72px; }
+  header { display:flex; gap:20px; align-items:center; margin-bottom:12px; }
+  header img { width:56px; height:56px; border-radius:50%; background:var(--ink); }
+  h1 { font-size:clamp(28px,4vw,44px); line-height:1.05; margin:0; letter-spacing:-.02em; }
+  h1 span { color:var(--gold); }
+  .lede { color:var(--mute); max-width:760px; margin:14px 0 36px; }
+  .lede b { color:var(--ink); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(6,1fr); gap:26px; }
+  .grid > .tile { grid-column:span 2; }
+  .grid > .tile:nth-child(n+4) { grid-column:span 3; }
+  .grid > .tile:nth-child(n+4) .shot { aspect-ratio:16/8; }
+  @media (max-width:1100px) { .grid { grid-template-columns:1fr 1fr; } .grid > .tile, .grid > .tile:nth-child(n+4) { grid-column:auto; } .grid > .tile:nth-child(n+4) .shot { aspect-ratio:16/10; } .grid > .tile:last-child { grid-column:1 / -1; } }
+  .tile { display:flex; flex-direction:column; text-decoration:none; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:rgba(0,0,0,.14); transition:transform .2s, border-color .2s; }
+  .tile:hover { transform:translateY(-3px); border-color:var(--gold); }
+  .shot { position:relative; aspect-ratio:16/10; overflow:hidden; background:#111; }
+  .shot iframe { position:absolute; top:0; left:0; width:1440px; height:900px; border:0; transform-origin:0 0; pointer-events:none; }
+  .shot .no { position:absolute; inset:0; }
+  .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .row { display:flex; align-items:baseline; gap:10px; }
+  .num { font:600 12px ui-monospace, Menlo, monospace; color:var(--gold); }
+  h2 { margin:0; font-size:21px; letter-spacing:-.01em; }
+  .mood { color:var(--mute); font-size:13px; margin-left:auto; white-space:nowrap; }
+  p { margin:0; color:rgba(240,243,189,.8); font-size:14px; }
+  ul { margin:4px 0 0; padding-left:18px; color:var(--mute); font-size:13px; }
+  .sw { display:flex; gap:6px; margin-top:auto; padding-top:10px; align-items:center; }
+  .sw i { width:18px; height:18px; border-radius:50%; border:1px solid rgba(255,255,255,.2); }
+  .sw em { margin-left:auto; font-style:normal; font-size:13px; color:var(--ink); }
+  .notes { margin-top:44px; border-top:1px solid var(--line); padding-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .notes h3 { margin:0 0 8px; font-size:15px; color:var(--gold); }
+  .notes ul { color:rgba(240,243,189,.75); font-size:13.5px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } .grid > .tile:last-child { grid-column:auto; } .notes { grid-template-columns:1fr; } .wrap { padding:32px 18px 56px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/img/logo.png" alt="">
+    <h1>GenAIClub.ro · <span>5 mockups</span></h1>
+  </header>
+  <p class="lede">Five directions for the community site. All five use <b>the same content</b> (from <code>assets/data.js</code>): upcoming and past meetups, Luma registration, YouTube recordings with chapters, agendas, speakers and a call for speakers. Click a tile to open the full page. Each page also works on mobile.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="notes">
+    <div>
+      <h3>Real content</h3>
+      <ul>
+        <li>Luma calendar <code>cal-9QRCoQ4ZfVBrtwE</code>: live embed plus register buttons.</li>
+        <li>YouTube recordings from @GenAIClub: 4 streams, about 12 hours.</li>
+        <li>Event art, posters, speaker photos and brand colours from the project folder.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Placeholders and assumptions</h3>
+      <ul>
+        <li>Upcoming events (Winter '26, Spring '27) are made up. Luma currently has none.</li>
+        <li>Chapter timestamps are estimates. The Spring '25 speaker for the last two talks is a guess.</li>
+        <li>Titles for the guest speakers, the slides/code links, the FAQ and the CFP form are mock content.</li>
+        <li>Luma's API blocks browser requests (no CORS), so production needs a build-time fetch or the embed.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+const V = [
+  { f:"01-folk.html", n:"Ie", mood:"warm · editorial",
+    d:"A cream, magazine-style page with folk-art patterns from the Romanian ie (blouse). Friendly and welcoming.",
+    k:["EN / RO language toggle","Featured next event and countdown","Edition archive with full agendas"],
+    c:["#F4EFE3","#2B2D42","#C44700","#B0A565"] },
+  { f:"02-terminal.html", n:"Console", mood:"dark · dev",
+    d:"A developer terminal. The event history is a git log and the recordings are a file listing.",
+    k:["⌘K command palette and search","Upcoming table and dark Luma embed","Filter recordings by tag"],
+    c:["#0d0f14","#F5C542","#7ee787","#a5b4fc"] },
+  { f:"03-swiss.html", n:"Programme", mood:"clean · structured",
+    d:"A strict Swiss grid, like a festival programme. Large type, a timeline of every edition and dense agendas.",
+    k:["Year timeline of all editions","Agendas with times and speakers","Speaker directory"],
+    c:["#ffffff","#111111","#C44700","#8D99AE"] },
+  { f:"04-brutal.html", n:"Tricolor", mood:"loud · playful",
+    d:"Neo-brutalist in Romanian flag colours. Thick borders, stickers and speaker trading cards.",
+    k:["Speaker trading cards","FAQ and call-for-speakers form","Bold archive and recordings wall"],
+    c:["#002B7F","#FABE08","#CE1126","#111111"] },
+  { f:"05-stream.html", n:"Stream", mood:"dark · media",
+    d:"A streaming-service layout where the recordings come first. Every talk is a card that opens a theater player.",
+    k:["Search talks and filter by speaker","Theater with chapters and agenda","Up-next rail and countdown"],
+    c:["#141416","#C44700","#F0F3BD","#8D99AE"] }
+];
+const grid = document.getElementById("grid");
+grid.innerHTML = V.map((v,i) => `
+  <a class="tile" href="${v.f}">
+    <div class="shot"><iframe src="${v.f}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><span class="no"></span></div>
+    <div class="body">
+      <div class="row"><span class="num">0${i+1}</span><h2>${v.n}</h2><span class="mood">${v.mood}</span></div>
+      <p>${v.d}</p>
+      <ul>${v.k.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="sw">${v.c.map(c=>`<i style="background:${c}"></i>`).join("")}<em>Open →</em></div>
+    </div>
+  </a>`).join("");
+const fit = () => document.querySelectorAll(".shot").forEach(s => {
+  s.querySelector("iframe").style.transform = `scale(${s.clientWidth/1440})`;
+});
+fit(); addEventListener("resize", fit);
+</script>
+</body>
+</html>

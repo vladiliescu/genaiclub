@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAIClub.ro — Tricolor</title>
+<meta name="description" content="GenAIClub.ro: free GenAI meetups from Romania. Online on YouTube and in person in Iași.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --y: #fabe08;
+    --b: #002b7f;
+    --r: #ce1126;
+    --k: #111;
+    --paper: #fff6df;
+    --w: #fff;
+    --bd: 3px solid var(--k);
+    --sh: 6px 6px 0 var(--k);
+    --mono: "Space Mono", ui-monospace, monospace;
+    --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--paper); color: var(--k); font: 17px/1.5 var(--sans); }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); }
+  .dots { background-image: radial-gradient(var(--k) 1.3px, transparent 1.5px); background-size: 16px 16px; }
+
+  /* primitives */
+  .box { border: var(--bd); box-shadow: var(--sh); background: var(--w); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: var(--bd); background: var(--y); box-shadow: 4px 4px 0 var(--k); font: 700 15px/1 var(--mono); text-transform: uppercase; text-decoration: none; transition: transform .08s, box-shadow .08s; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--k); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--k); }
+  .btn.r { background: var(--r); color: var(--w); }
+  .btn.b { background: var(--b); color: var(--w); }
+  .btn.w { background: var(--w); }
+  .btn.sm { padding: 8px 12px; font-size: 13px; box-shadow: 3px 3px 0 var(--k); }
+  .sticker { display: inline-block; padding: 6px 12px; border: var(--bd); background: var(--r); color: var(--w); font: 700 13px/1.1 var(--mono); text-transform: uppercase; box-shadow: 3px 3px 0 var(--k); transform: rotate(-5deg); white-space: nowrap; }
+  .sticker.y { background: var(--y); color: var(--k); }
+  .sticker.b { background: var(--b); }
+  .sticker.w { background: var(--w); color: var(--k); }
+  .chip { display: inline-block; padding: 3px 9px; border: 2px solid var(--k); font: 700 12px/1.4 var(--mono); text-transform: uppercase; background: var(--w); }
+  .sec { padding: 96px 0 0; }
+  .sec-h { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .sec-h h2 { margin: 0; font-size: clamp(48px, 8vw, 112px); line-height: .86; font-weight: 800; letter-spacing: -.045em; text-transform: uppercase; }
+  .sec-h h2 .n { font: 700 16px var(--mono); vertical-align: top; letter-spacing: 0; margin-right: 10px; }
+  .sec-h p { margin: 0; max-width: 420px; font-size: 18px; }
+  .tri { height: 14px; background: linear-gradient(90deg, var(--b) 0 33.33%, var(--y) 0 66.66%, var(--r) 0); border-block: var(--bd); }
+
+  /* ticker */
+  .ticker { background: var(--k); color: var(--y); overflow: hidden; font: 700 14px/1 var(--mono); text-transform: uppercase; }
+  .ticker .track { display: flex; width: max-content; animation: tick 38s linear infinite; }
+  .ticker span { padding: 11px 0; white-space: nowrap; }
+  .ticker span i { font-style: normal; color: var(--r); margin: 0 18px; }
+  .ticker:hover .track { animation-play-state: paused; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* nav */
+  nav.top { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: var(--bd); }
+  nav.top .wrap { display: flex; align-items: center; gap: 18px; height: 74px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.03em; text-decoration: none; }
+  .logo img { width: 42px; height: 42px; border: var(--bd); border-radius: 50%; background: var(--w); }
+  nav.top .links { display: flex; gap: 6px; margin-left: auto; }
+  nav.top .links a { padding: 8px 12px; border: 2px solid transparent; font: 700 13px var(--mono); text-transform: uppercase; text-decoration: none; }
+  nav.top .links a:hover { border-color: var(--k); background: var(--y); }
+
+  /* hero */
+  .hero { background: var(--y); border-bottom: var(--bd); position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; padding-top: 64px; padding-bottom: 72px; position: relative; }
+  .hero h1 { margin: 0; font-size: clamp(56px, 8.6vw, 136px); line-height: .86; letter-spacing: -.055em; font-weight: 800; text-transform: uppercase; }
+  .hero h1 mark { background: var(--b); color: var(--w); padding: 0 .12em; border: var(--bd); box-shadow: var(--sh); display: inline-block; transform: rotate(-2deg); margin: .06em 0; }
+  .hero h1 .u { background: linear-gradient(transparent 70%, var(--r) 0); }
+  .hero .lede { font-size: 21px; max-width: 34ch; margin: 30px 0 28px; font-weight: 500; }
+  .hero .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .stk { position: absolute; z-index: 2; }
+  .hero .dotfield { position: absolute; inset: 0 0 0 auto; width: 46%; opacity: .16; }
+
+  .next { position: relative; z-index: 1; padding: 0; align-self: start; transform: rotate(1.2deg); }
+  .next .art { position: relative; border-bottom: var(--bd); aspect-ratio: 16 / 10; overflow: hidden; background: var(--b); }
+  .next .art img { width: 100%; height: 100%; object-fit: cover; }
+  .next .art .sticker { position: absolute; top: 14px; left: 14px; }
+  .next .body { padding: 20px 22px 22px; }
+  .next h3 { margin: 4px 0 6px; font-size: 34px; line-height: .95; letter-spacing: -.03em; }
+  .next .meta { font: 400 14px var(--mono); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
+  .cd div { border: var(--bd); background: var(--k); color: var(--y); text-align: center; padding: 8px 0 6px; }
+  .cd b { display: block; font: 700 30px/1 var(--mono); }
+  .cd span { font: 700 10px var(--mono); text-transform: uppercase; color: var(--w); }
+
+  /* stats */
+  .stats { background: var(--b); color: var(--w); border-bottom: var(--bd); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stats .wrap > div { padding: 26px 20px; border-left: 3px solid var(--k); }
+  .stats .wrap > div:last-child { border-right: 3px solid var(--k); }
+  .stats b { display: block; font-size: 64px; line-height: .9; font-weight: 800; letter-spacing: -.04em; color: var(--y); }
+  .stats span { font: 700 12px var(--mono); text-transform: uppercase; }
+
+  /* how */
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .how .box { padding: 22px; }
+  .how .box b { display: inline-grid; place-items: center; width: 48px; height: 48px; border: var(--bd); border-radius: 50%; font: 700 20px var(--mono); margin-bottom: 12px; }
+  .how h4 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+  .how p { margin: 0; }
+
+  /* tickets */
+  .up { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
+  .tickets { display: grid; gap: 26px; }
+  .ticket { display: grid; grid-template-columns: 170px 1fr; border: var(--bd); box-shadow: var(--sh); background: var(--w); position: relative; }
+  .ticket .stub { border-right: 3px dashed var(--k); padding: 20px 16px; text-align: center; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .ticket .stub::before, .ticket .stub::after { content: ""; position: absolute; right: -15px; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); border: var(--bd); }
+  .ticket .stub::before { top: -15px; } .ticket .stub::after { bottom: -15px; }
+  .ticket .stub .dd { font-size: 76px; font-weight: 800; line-height: .82; letter-spacing: -.05em; }
+  .ticket .stub .mo { font: 700 20px var(--mono); text-transform: uppercase; }
+  .ticket .stub .wd { font: 400 12px var(--mono); text-transform: uppercase; margin-top: 6px; }
+  .s-winter { background: var(--b); color: var(--w); }
+  .s-spring { background: var(--r); color: var(--w); }
+  .s-summer { background: var(--y); color: var(--k); }
+  .ticket .main { padding: 22px 24px; }
+  .ticket h3 { margin: 6px 0 6px; font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+  .ticket p { margin: 0 0 14px; }
+  .ticket .facts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ticket .sticker { position: absolute; top: -14px; right: 18px; transform: rotate(4deg); z-index: 2; }
+  .win { padding: 0; overflow: hidden; }
+  .win .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: var(--bd); background: var(--k); color: var(--w); font: 700 12px var(--mono); }
+  .win .bar i { width: 14px; height: 14px; border: 2px solid var(--w); }
+  .win .bar a { margin-left: auto; color: var(--y); }
+  .win iframe { display: block; }
+
+  /* archive */
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filters button { padding: 8px 14px; border: var(--bd); background: var(--w); font: 700 13px var(--mono); text-transform: uppercase; box-shadow: 3px 3px 0 var(--k); }
+  .filters button[aria-pressed="true"] { background: var(--k); color: var(--y); box-shadow: none; transform: translate(3px, 3px); }
+  .arch { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; align-items: start; }
+  .ev { padding: 0; position: relative; }
+  .ev[hidden] { display: none; }
+  .ev .art { aspect-ratio: 16 / 9; border-bottom: var(--bd); overflow: hidden; position: relative; }
+  .ev .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .ev:hover .art img { transform: scale(1.04); }
+  .ev .art .sticker { position: absolute; left: 14px; bottom: 14px; }
+  .ev .no { position: absolute; top: -18px; right: -14px; z-index: 2; width: 58px; height: 58px; border: var(--bd); border-radius: 50%; display: grid; place-items: center; font: 700 18px var(--mono); background: var(--y); transform: rotate(10deg); }
+  .ev .body { padding: 20px 22px 22px; }
+  .ev .date { font: 700 13px var(--mono); text-transform: uppercase; }
+  .ev h3 { margin: 6px 0 4px; font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+  .ev .kick { font-weight: 600; margin: 0 0 10px; }
+  .ev .sum { margin: 0 0 16px; }
+  .ev .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .faces { display: flex; }
+  .faces img { width: 40px; height: 40px; border-radius: 50%; border: var(--bd); object-fit: cover; margin-right: -10px; background: var(--w); }
+  .ev .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .ev details { margin-top: 16px; border-top: var(--bd); }
+  .ev summary { list-style: none; cursor: pointer; padding: 12px 0 2px; font: 700 14px var(--mono); text-transform: uppercase; display: flex; justify-content: space-between; }
+  .ev summary::-webkit-details-marker { display: none; }
+  .ev summary::after { content: "+"; font-size: 22px; line-height: .7; }
+  .ev details[open] summary::after { content: "−"; }
+  .ag { list-style: none; margin: 10px 0 0; padding: 0; }
+  .ag li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 10px 0; border-top: 2px dashed var(--k); }
+  .ag li:first-child { border-top: 0; }
+  .ag .tm { font: 700 13px var(--mono); padding-top: 2px; }
+  .ag h5 { margin: 0; font-size: 17px; line-height: 1.2; }
+  .ag .who { font: 400 13px var(--mono); margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ag p { margin: 6px 0 0; font-size: 15px; }
+  .ag li.break h5, .ag li.panel h5 { font-weight: 500; font-style: italic; }
+  .seek { border: 2px solid var(--k); background: var(--y); padding: 1px 7px; font: 700 12px var(--mono); }
+  .seek:hover { background: var(--k); color: var(--y); }
+
+  /* tvs */
+  .tvs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px; }
+  .tv { border: var(--bd); box-shadow: var(--sh); border-radius: 22px; padding: 16px 16px 18px; }
+  .tv:nth-child(3n+1) { background: var(--r); }
+  .tv:nth-child(3n+2) { background: var(--b); }
+  .tv:nth-child(3n) { background: var(--y); }
+  .screen { position: relative; aspect-ratio: 16 / 9; border: var(--bd); border-radius: 16px; overflow: hidden; background: var(--k); }
+  .screen img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1) saturate(1.15); }
+  .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 2px, transparent 2px 4px); }
+  .screen:has(iframe)::after { display: none; }
+  .screen .play { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; border: var(--bd); background: var(--y); box-shadow: 5px 5px 0 var(--k); font-size: 32px; z-index: 1; transition: transform .1s; }
+  .screen .play:hover { transform: scale(1.08) rotate(-6deg); }
+  .screen .len { position: absolute; right: 12px; bottom: 12px; z-index: 1; }
+  .tv .panel { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 14px; border: var(--bd); background: var(--w); border-radius: 12px; }
+  .tv .ch { font: 700 15px var(--mono); background: var(--k); color: #6dff8a; padding: 6px 9px; border-radius: 4px; letter-spacing: .06em; }
+  .tv .panel h3 { margin: 0; font-size: 22px; line-height: 1.05; letter-spacing: -.02em; }
+  .tv .panel small { font: 400 12px var(--mono); }
+  .tv .knobs { margin-left: auto; display: flex; gap: 8px; }
+  .tv .knobs i { width: 26px; height: 26px; border-radius: 50%; border: var(--bd); background: radial-gradient(circle at 50% 22%, var(--k) 0 3px, var(--paper) 3.5px); }
+  .chaps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chaps button { border: var(--bd); background: var(--w); padding: 6px 10px; font: 700 13px/1.25 var(--sans); text-align: left; box-shadow: 3px 3px 0 var(--k); max-width: 100%; }
+  .chaps button span { font-family: var(--mono); margin-right: 6px; }
+  .chaps button:hover { background: var(--k); color: var(--y); }
+
+  /* trading cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 30px 26px; }
+  .card { border: var(--bd); box-shadow: var(--sh); background: var(--w); padding: 10px; transition: transform .15s; }
+  .card:nth-child(odd) { transform: rotate(-1.6deg); }
+  .card:nth-child(even) { transform: rotate(1.3deg); }
+  .card:hover { transform: rotate(0) translateY(-6px); }
+  .card .hd { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border: var(--bd); font-weight: 800; font-size: 17px; letter-spacing: -.01em; line-height: 1.1; gap: 8px; }
+  .card .hd small { font: 700 11px var(--mono); white-space: nowrap; }
+  .card:nth-child(3n+1) .hd { background: var(--y); }
+  .card:nth-child(3n+2) .hd { background: var(--b); color: var(--w); }
+  .card:nth-child(3n) .hd { background: var(--r); color: var(--w); }
+  .card .ph { margin: 8px 0; border: var(--bd); aspect-ratio: 1; overflow: hidden; position: relative; }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .2s; }
+  .card:hover .ph img { filter: none; }
+  .card .ph .sticker { position: absolute; right: 8px; top: 8px; }
+  .card .ty { font: 700 11px var(--mono); text-transform: uppercase; border: 2px solid var(--k); padding: 4px 6px; background: var(--paper); }
+  .card dl { margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; border: 2px solid var(--k); }
+  .card dl div { padding: 6px; text-align: center; border-left: 2px solid var(--k); }
+  .card dl div:first-child { border-left: 0; }
+  .card dt { font: 700 10px var(--mono); text-transform: uppercase; }
+  .card dd { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.1; }
+  .card .mv { font: 400 12px/1.35 var(--mono); margin-top: 8px; min-height: 3.2em; }
+  .card .mv b { display: block; font-size: 10px; text-transform: uppercase; }
+  .card a.li { display: inline-block; margin-top: 6px; font: 700 11px var(--mono); }
+
+  /* about + faq */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .about .box { padding: 26px; }
+  .about .big { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; margin: 0 0 16px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .topics .sticker:nth-child(3n+1) { background: var(--y); color: var(--k); transform: rotate(2deg); }
+  .topics .sticker:nth-child(3n+2) { background: var(--b); transform: rotate(-3deg); }
+  .topics .sticker:nth-child(3n) { transform: rotate(1deg); }
+  .faq details { border: var(--bd); background: var(--w); box-shadow: 4px 4px 0 var(--k); margin-bottom: 14px; }
+  .faq summary { list-style: none; cursor: pointer; padding: 16px 18px; font-weight: 700; font-size: 19px; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 700 24px/1 var(--mono); }
+  .faq details[open] summary { background: var(--y); border-bottom: var(--bd); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0; padding: 14px 18px 18px; }
+
+  /* cfp */
+  .cfp { margin-top: 110px; background: var(--r); color: var(--w); border-block: var(--bd); position: relative; overflow: hidden; }
+  .cfp .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 80px; position: relative; }
+  .cfp h2 { margin: 0; font-size: clamp(60px, 9vw, 140px); line-height: .84; letter-spacing: -.055em; font-weight: 800; text-transform: uppercase; }
+  .cfp h2 span { color: var(--y); }
+  .cfp p { font-size: 20px; max-width: 34ch; }
+  .cfp .dotfield { position: absolute; right: -40px; top: -40px; width: 360px; height: 360px; border-radius: 50%; opacity: .25; background-image: radial-gradient(var(--w) 2px, transparent 2.5px); background-size: 18px 18px; }
+  .form { color: var(--k); padding: 24px; position: relative; transform: rotate(-1deg); }
+  .form label { display: block; font: 700 12px var(--mono); text-transform: uppercase; margin: 0 0 6px; }
+  .form input, .form textarea, .form select { width: 100%; border: var(--bd); padding: 10px 12px; font: 16px var(--sans); background: var(--paper); margin-bottom: 14px; }
+  .form textarea { min-height: 96px; resize: vertical; }
+  .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form .sticker { position: absolute; top: -16px; right: 20px; transform: rotate(6deg); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 60px)); visibility: hidden; z-index: 50; transition: transform .25s, visibility .25s; background: var(--y); }
+  .toast.on { transform: translate(-50%, 0); visibility: visible; }
+
+  footer { background: var(--k); color: var(--w); padding: 56px 0 28px; }
+  footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+  footer h6 { margin: 0 0 12px; font: 700 12px var(--mono); text-transform: uppercase; color: var(--y); }
+  footer a { display: block; text-decoration: none; padding: 3px 0; font-weight: 600; }
+  footer a:hover { color: var(--y); }
+  footer .bigname { font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: .95; margin: 0 0 10px; }
+  footer .legal { grid-column: 1 / -1; border-top: 2px solid #333; padding-top: 20px; margin-top: 10px; font: 400 12px var(--mono); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #bbb; }
+
+  @media (max-width: 980px) {
+    .hero .wrap, .up, .about, .cfp .wrap { grid-template-columns: 1fr; }
+    .arch, .tvs { grid-template-columns: 1fr; }
+    .how { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: repeat(3, 1fr); }
+    .stats .wrap > div { border-bottom: 3px solid var(--k); }
+    nav.top .links { display: none; }
+    nav.top .btn { margin-left: auto; }
+    footer .wrap { grid-template-columns: 1fr 1fr; }
+    .next { transform: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 18px; }
+    .ticket { grid-template-columns: 1fr; }
+    .ticket .stub { border-right: 0; border-bottom: 3px dashed var(--k); flex-direction: row; gap: 14px; align-items: baseline; justify-content: flex-start; }
+    .ticket .stub::before, .ticket .stub::after { display: none; }
+    .ticket .stub .dd { font-size: 54px; }
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stats b { font-size: 48px; }
+    .ag li { grid-template-columns: 1fr; gap: 2px; }
+    .tv .knobs { display: none; }
+    .form .two { grid-template-columns: 1fr; }
+    .hero .stk { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-label="Announcements"><div class="track" id="ticker"></div></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/img/logo.png" alt="">GenAIClub.ro</a>
+    <div class="links"><a href="#upcoming">Upcoming</a><a href="#archive">Archive</a><a href="#tv">Recordings</a><a href="#roster">Speakers</a><a href="#faq">FAQ</a></div>
+    <a class="btn r sm" id="sub" target="_blank" rel="noopener">Subscribe ★</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="dotfield dots"></div>
+  <div class="wrap">
+    <span class="stk sticker" style="left:46%;top:38px;transform:rotate(8deg)">Free!</span>
+    <span class="stk sticker b" style="left:28px;bottom:26px;transform:rotate(-3deg)">Online + Iași</span>
+    <span class="stk sticker w" style="left:30%;bottom:30px;transform:rotate(4deg)" id="since"></span>
+    <div>
+      <h1>GenAI talks<br>for people<br>who <mark>build</mark><span style="color:var(--r)">.</span></h1>
+      <p class="lede" id="lede"></p>
+      <div class="cta">
+        <a class="btn r" href="#upcoming">See what's next →</a>
+        <a class="btn w" href="#tv">▶ Watch the archive</a>
+      </div>
+    </div>
+    <article class="next box" id="next"></article>
+  </div>
+</header>
+
+<section class="stats"><div class="wrap" id="stats"></div></section>
+
+<main class="wrap">
+  <section class="sec" style="padding-top:72px">
+    <div class="how" id="how"></div>
+  </section>
+
+  <section class="sec" id="upcoming">
+    <div class="sec-h"><h2><span class="n">01</span>Coming<br>up</h2><p>Every edition is free. Register on Luma and you'll get a reminder plus the stream link.</p></div>
+    <div class="up">
+      <div class="tickets" id="tickets"></div>
+      <div class="win box">
+        <div class="bar"><i style="background:var(--b)"></i><i style="background:var(--y)"></i><i style="background:var(--r)"></i>&nbsp;luma.com/genaiclub-ro<a id="luma-open" target="_blank" rel="noopener">OPEN ↗</a></div>
+        <div id="luma"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="archive">
+    <div class="sec-h"><h2><span class="n">02</span>The<br>archive</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter by season"></div>
+    </div>
+    <div class="arch" id="arch"></div>
+  </section>
+
+  <section class="sec" id="tv">
+    <div class="sec-h"><h2><span class="n">03</span>Now<br>showing</h2><p>Full livestreams from our YouTube channel. Hit a chapter to jump straight to the talk.</p></div>
+    <div class="tvs" id="tvs"></div>
+  </section>
+
+  <section class="sec" id="roster">
+    <div class="sec-h"><h2><span class="n">04</span>The<br>roster</h2><p>Everyone who's stood up (or sat down, webcam on) and shared what they built. Collect them all.</p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sec-h"><h2><span class="n">05</span>Who<br>we are</h2></div>
+    <div class="about">
+      <div>
+        <div class="box"><p class="big" id="ab-s"></p><p id="ab-l" style="margin:0"></p><div class="topics" id="topics"></div></div>
+      </div>
+      <div class="faq" id="faqs"></div>
+    </div>
+  </section>
+</main>
+
+<section class="cfp" id="cfp">
+  <div class="dotfield"></div>
+  <div class="wrap">
+    <div>
+      <span class="sticker y" style="transform:rotate(-4deg)">Call for speakers</span>
+      <h2 style="margin-top:22px">There<br>will be<br><span>blunders.</span></h2>
+      <p>That's the point. Show us something real you built with GenAI, what worked, what broke and what you'd do differently. 30 minutes, online or in Iași.</p>
+    </div>
+    <form class="form box" id="form">
+      <span class="sticker b">Takes 2 min</span>
+      <label for="f-name">Your name</label><input id="f-name" required placeholder="Ada Lovelace">
+      <label for="f-title">Talk title</label><input id="f-title" required placeholder="We shipped an agent. Then it shipped itself.">
+      <label for="f-abs">What will you show?</label><textarea id="f-abs" placeholder="Demo, war story, lesson learned…"></textarea>
+      <div class="two">
+        <div><label for="f-ed">Edition</label><select id="f-ed"></select></div>
+        <div><label for="f-fmt">Format</label><select id="f-fmt"><option>Online</option><option>In person (Iași)</option><option>Either</option></select></div>
+      </div>
+      <button class="btn r" type="submit" style="width:100%;justify-content:center">Send proposal →</button>
+    </form>
+  </div>
+</section>
+
+<div class="tri"></div>
+<footer>
+  <div class="wrap">
+    <div><p class="bigname">GenAIClub<span style="color:var(--y)">.ro</span></p><p style="margin:0;max-width:30ch;color:#ccc">Romanian GenAI Hub. Free meetups about building with Generative AI.</p></div>
+    <div><h6>Follow</h6><a id="f-luma" target="_blank" rel="noopener">Luma ↗</a><a id="f-yt" target="_blank" rel="noopener">YouTube ↗</a><a id="f-li" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div><h6>Site</h6><a href="#upcoming">Upcoming</a><a href="#archive">Archive</a><a href="#tv">Recordings</a><a href="#roster">Speakers</a></div>
+    <div><h6>Get involved</h6><a href="#cfp">Give a talk</a><a href="#faq">Host an edition</a><a href="#faq">Sponsor</a></div>
+    <div class="legal"><span>© <span id="yr"></span> Romanian GenAI Hub · Iași, RO</span><span>Times shown in Europe/Bucharest</span></div>
+  </div>
+</footer>
+
+<div class="toast btn" id="toast" role="status"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/genai.js"></script>
+<script>
+  const esc = G.esc, L = G.links, $ = (s) => document.querySelector(s);
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmtLabel = { online: "Online", offline: "In person", hybrid: "Hybrid" };
+  const st = G.stats(), next = G.next();
+
+  /* ticker */
+  const tk = [
+    next && `Next: ${next.name}`,
+    next && `${G.parts(next.start_at).day} ${G.parts(next.start_at).month} · ${G.timeRange(next)}`,
+    next && G.where(next),
+    "Free to attend",
+    `${st.recordings} recordings · ${st.hours}h of talks`,
+    "Call for speakers open",
+    "There will be blunders",
+  ].filter(Boolean).map((t) => `<span>${esc(t)}<i>★</i></span>`).join("");
+  $("#ticker").innerHTML = tk + tk + tk + tk;
+
+  $("#lede").textContent = G.data.about.short.replace("A community", "A Romanian community") + " Online on YouTube, in person in Iași.";
+  $("#since").textContent = `Est. ${st.since}`;
+
+  if (next) {
+    const p = G.parts(next.start_at);
+    $("#next").innerHTML = `
+      <div class="art"><img src="${next.art}" alt=""><span class="sticker y">Next up ↓</span></div>
+      <div class="body">
+        <span class="chip">${esc(next.edition)}</span> <span class="chip">${fmtLabel[next.location_type]}</span>
+        <h3>${esc(next.name)}</h3>
+        <div class="meta">${p.weekday}, ${p.day} ${p.month} ${p.y}<br>${G.timeRange(next)} · ${esc(G.where(next))}</div>
+        <div class="cd" id="cd"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn r" ${G.registerAttrs(next)}>${next.placeholder ? "Get notified" : "Register"} →</a><button class="btn w" data-ics="${next.id}">+ Calendar</button></div>
+      </div>`;
+    G.tick(() => { const c = G.countdown(next.start_at); $("#cd").innerHTML = [["Days", c.days], ["Hrs", c.hours], ["Min", c.minutes], ["Sec", c.seconds]].map(([l, n]) => `<div><b>${pad(n)}</b><span>${l}</span></div>`).join(""); });
+  }
+
+  $("#stats").innerHTML = [["Editions", st.events], ["Talks", st.talks], ["Hours on tape", st.hours], ["Speakers", st.speakers], ["Guests in Dec '25", G.byId("mcp-winter-nights-2025").guest_count]]
+    .map(([l, n]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+  $("#how").innerHTML = [
+    ["var(--y)", "Follow on Luma", "One click on the calendar and you'll get an email whenever a new edition opens."],
+    ["var(--w)", "Show up live", "Watch on YouTube Live or join us in Iași. Ask questions, heckle politely."],
+    ["var(--r);color:var(--w)", "Catch up later", "Every online edition stays up as a full recording with chapters."],
+  ].map(([bg, h, p], i) => `<div class="box" style="background:${bg}"><b style="background:var(--w);color:var(--k)">${i + 1}</b><h4>${h}</h4><p>${p}</p></div>`).join("");
+
+  /* upcoming tickets */
+  $("#tickets").innerHTML = G.upcoming().map((e) => {
+    const p = G.parts(e.start_at);
+    return `<article class="ticket">
+      ${e.status ? `<span class="sticker ${e.season === "spring" ? "y" : ""}">${esc(e.status)}</span>` : ""}
+      <div class="stub s-${e.season}"><div class="dd">${p.d}</div><div class="mo">${p.m} ${p.y}</div><div class="wd">${p.weekday}</div></div>
+      <div class="main">
+        <span class="chip">${esc(e.edition)}</span>
+        <h3>${esc(e.name)}</h3>
+        <p>${esc(e.summary)}</p>
+        <div class="facts"><span class="chip">⏱ ${G.timeRange(e)}</span><span class="chip">⌖ ${esc(G.where(e))}</span><span class="chip">${fmtLabel[e.location_type]}</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" ${G.registerAttrs(e)}>${e.placeholder ? "Notify me" : "Register"} →</a><button class="btn w sm" data-ics="${e.id}">.ics</button></div>
+      </div>
+    </article>`;
+  }).join("");
+  $("#luma").innerHTML = G.lumaEmbed(500);
+
+  /* archive */
+  const past = G.past();
+  const seasons = ["all", ...new Set(past.map((e) => e.season))];
+  $("#filters").innerHTML = seasons.map((s) => `<button aria-pressed="${s === "all"}" data-s="${s}">${s === "all" ? `All (${past.length})` : s}</button>`).join("");
+  $("#filters").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    $("#filters").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".ev").forEach((c) => (c.hidden = b.dataset.s !== "all" && c.dataset.s !== b.dataset.s));
+  });
+  $("#arch").innerHTML = past.map((e, i) => {
+    const p = G.parts(e.start_at), ids = G.speakerIds(e);
+    return `<article class="ev box" data-s="${e.season}" id="a-${e.id}">
+      <span class="no">#${pad(past.length - i)}</span>
+      <div class="art"><img src="${e.art}" alt="" loading="lazy"><span class="sticker ${["y", "b", ""][i % 3]}">${esc(e.edition)}</span></div>
+      <div class="body">
+        <div class="date">${p.wd} ${p.day} ${p.m} ${p.y} · ${fmtLabel[e.location_type]}${e.guest_count ? ` · ${e.guest_count} guests` : ""}</div>
+        <h3>${esc(e.name)}</h3>
+        <p class="kick">${esc(e.kicker)}</p>
+        <p class="sum">${esc(e.summary)}</p>
+        <div class="row">
+          <div class="faces" title="${esc(G.names(ids, "name"))}">${ids.map((id) => `<img src="${G.speaker(id).photo}" alt="${esc(G.speaker(id).name)}" loading="lazy">`).join("")}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${e.tags.slice(0, 3).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+        </div>
+        <div class="acts">
+          ${e.recording ? `<a class="btn sm" href="#tv-${e.id}">▶ Recording · ${G.duration(e.recording.minutes)}</a>` : `<span class="chip" style="padding:8px 10px">${esc(e.recording_note || "Not recorded")}</span>`}
+          ${e.url ? `<a class="btn w sm" href="${e.url}" target="_blank" rel="noopener">Luma ↗</a>` : ""}
+        </div>
+        <details><summary>Agenda · ${e.agenda.length} items</summary>
+          <ul class="ag">${e.agenda.map((a) => `<li class="${a.kind || ""}"><span class="tm">${a.start ? `${a.start}–${a.end}` : "—"}</span><div>
+            <h5>${esc(a.title)}</h5>
+            ${a.speakers ? `<div class="who">${esc(G.names(a.speakers, "name"))}${a.t != null && e.recording ? `<button class="seek" data-play="${e.recording.youtube}" data-t="${a.t}" data-into="#tv-${e.id} .screen">▶ ${G.clock(a.t)}</button>` : ""}</div>` : ""}
+            ${a.abstract ? `<p>${esc(a.abstract)}</p>` : ""}</div></li>`).join("")}</ul>
+        </details>
+      </div>
+    </article>`;
+  }).join("");
+
+  /* recordings */
+  $("#tvs").innerHTML = G.recorded().map((e, i) => `
+    <article class="tv" id="tv-${e.id}">
+      <div class="screen" data-player>
+        <img src="${G.ytThumb(e.recording.youtube)}" alt="${esc(e.name)} recording" loading="lazy">
+        <button class="play" data-play="${e.recording.youtube}" aria-label="Play ${esc(e.name)}">▶</button>
+        <span class="sticker w len" style="transform:rotate(-3deg)">${G.duration(e.recording.minutes)}</span>
+      </div>
+      <div class="panel">
+        <span class="ch">CH${pad(G.recorded().length - i)}</span>
+        <div><h3>${esc(e.name)}</h3><small>${G.shortDate(e.start_at)} · ${G.talks(e).length} talks</small></div>
+        <div class="knobs"><i></i><i style="transform:rotate(120deg)"></i></div>
+      </div>
+      <div class="chaps">${G.talks(e).map((a) => `<button data-play="${e.recording.youtube}" data-t="${a.t || 0}" data-into="#tv-${e.id} .screen"><span>${a.t != null ? G.clock(a.t) : "▶"}</span>${esc(a.title)}</button>`).join("")}</div>
+    </article>`).join("");
+
+  /* speakers */
+  $("#cards").innerHTML = G.allSpeakers().map((s, i, all) => {
+    const eds = new Set(s.talks.map((t) => t.event.id)).size;
+    const first = s.talks.length ? Math.min(...s.talks.map((t) => +G.parts(t.event.start_at).y)) : "—";
+    const sig = s.talks[0]?.item.title;
+    return `<div class="card">
+      <div class="hd"><span>${esc(s.name)}</span><small>${pad(i + 1)}/${pad(all.length)}</small></div>
+      <div class="ph"><img src="${s.photo}" alt="${esc(s.name)}" loading="lazy">${s.host ? '<span class="sticker y">Host</span>' : ""}</div>
+      <div class="ty">${esc(s.title)}</div>
+      <dl><div><dt>Talks</dt><dd>${s.talks.length}</dd></div><div><dt>Editions</dt><dd>${eds}</dd></div><div><dt>Since</dt><dd>${typeof first === "number" ? "'" + String(first).slice(-2) : "—"}</dd></div></dl>
+      ${sig ? `<div class="mv"><b>Latest move</b>${esc(sig)}</div>` : ""}
+      ${s.linkedin ? `<a class="li" href="${s.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}
+    </div>`;
+  }).join("");
+
+  /* about + faq */
+  $("#ab-s").textContent = G.data.about.short;
+  $("#ab-l").textContent = G.data.about.long;
+  $("#topics").innerHTML = G.data.about.topics.map((t) => `<span class="sticker">${esc(t)}</span>`).join("");
+  const faqs = [
+    ["Is it free?", "Yes. Every edition so far has been free. You only need to register on Luma so we can send you the link and a reminder."],
+    ["Online or in person?", "Most editions stream live on YouTube. Some happen in Iași (From Zero to One was at IDEATIC SPACE). Spring '27 is planned as hybrid."],
+    ["Will it be recorded?", "Online editions stay up on our YouTube channel as full recordings with chapters. In-person sessions aren't always recorded."],
+    ["What language are the talks in?", "Titles, slides and most talks are in English. Questions in Romanian are just as welcome."],
+    ["How do I give a talk?", "Use the form below or message us on LinkedIn. We look for practitioners showing something real: demos, war stories, lessons learned. Slots are usually 30 minutes."],
+    ["Can my company host or sponsor?", "Yes. We're always looking for venues in Iași and partners who can help with streaming, food or prizes. Get in touch on LinkedIn."],
+  ];
+  $("#faqs").innerHTML = faqs.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+  /* cfp form (mockup) */
+  $("#f-ed").innerHTML = G.upcoming().map((e) => `<option>${esc(e.name)}</option>`).join("") + "<option>Any edition</option>";
+  $("#form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const t = $("#toast");
+    t.textContent = "★ Mockup: this would send your proposal to the organizers";
+    t.classList.add("on");
+    setTimeout(() => t.classList.remove("on"), 3200);
+  });
+
+  [["#sub", L.luma], ["#luma-open", L.luma], ["#f-luma", L.luma], ["#f-yt", L.youtube], ["#f-li", L.linkedin]].forEach(([q, h]) => ($(q).href = h));
+  $("#yr").textContent = new Date().getFullYear();
+  G.init();
+</script>
+</body>
+</html>

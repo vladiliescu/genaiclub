@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAIClub.ro — Programme</title>
+<meta name="description" content="GenAIClub.ro: the Romanian Generative AI community. Programme, archive, recordings, speakers.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --ink: #111111;
+    --ink-2: #4b4b4b;
+    --ink-3: #8a8a85;
+    --rule: #d9d7d0;
+    --accent: #c44700;
+    --navy: #2b2d42;
+    --g: 24px;
+    --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--font); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1360px, 100% - 64px); margin-inline: auto; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); }
+  .num { font-variant-numeric: tabular-nums; }
+  .lbl { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  .muted { color: var(--ink-3); }
+  .acc { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--ink); margin: 0; }
+
+  header.top { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--ink); }
+  header.top .grid { height: 60px; align-items: center; }
+  .wm { grid-column: span 3; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; }
+  .wm img { width: 28px; height: 28px; }
+  header nav { grid-column: span 7; display: flex; gap: 26px; }
+  header nav a { text-decoration: none; font-size: 14px; font-weight: 500; }
+  header nav a span { color: var(--ink-3); margin-right: 6px; font-weight: 400; }
+  header nav a:hover { color: var(--accent); }
+  .sub { grid-column: span 2; justify-self: end; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--ink); color: var(--bg); text-decoration: none;
+    font: 600 14px/1 var(--font); border: 1px solid var(--ink); cursor: pointer; transition: background .15s, color .15s;
+  }
+  .btn:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.line { background: transparent; color: var(--ink); }
+  .btn.line:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* hero */
+  .hero { padding: 56px 0 0; }
+  .hero h1 {
+    grid-column: 1 / -1; margin: 0; font-weight: 700; font-size: clamp(64px, 11.2vw, 188px); line-height: .86; letter-spacing: -.055em;
+  }
+  .hero h1 .o { color: var(--accent); }
+  .hero .meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); margin-top: 48px; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .hero .intro { grid-column: span 5; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0; }
+  .hero .next-mini { grid-column: 7 / span 6; display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: start; }
+  .hero .next-mini .d { font-size: 96px; font-weight: 700; line-height: .8; letter-spacing: -.05em; }
+  .hero .next-mini .d small { display: block; font-size: 14px; letter-spacing: 0; font-weight: 600; margin-top: 12px; }
+  .cd { display: flex; gap: 22px; margin: 12px 0 18px; }
+  .cd div b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+  .cd div span { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+  .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 56px; border-top: 1px solid var(--ink); }
+  .stats div { padding: 14px 0 22px; border-right: 1px solid var(--rule); padding-left: 14px; }
+  .stats div:first-child { padding-left: 0; }
+  .stats div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: 1; margin-top: 14px; }
+
+  section { padding: 96px 0 0; }
+  .sec-h { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 40px; }
+  .sec-h .n { grid-column: span 1; font-size: 14px; font-weight: 600; }
+  .sec-h h2 { grid-column: span 6; margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: .95; letter-spacing: -.045em; font-weight: 700; }
+  .sec-h p { grid-column: 9 / span 4; margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  /* programme */
+  .prog { grid-column: span 7; }
+  .p-item { display: grid; grid-template-columns: auto 1fr; gap: 36px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .p-item:first-child { padding-top: 0; }
+  .p-item .big { font-size: 88px; font-weight: 700; letter-spacing: -.06em; line-height: .78; white-space: nowrap; }
+  .p-item .big span { color: var(--accent); }
+  .p-item .yy { margin-top: 12px; }
+  .p-item h3 { margin: 0 0 10px; font-size: 32px; line-height: 1.02; letter-spacing: -.03em; font-weight: 700; }
+  .p-item p { margin: 0 0 16px; color: var(--ink-2); max-width: 56ch; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 28px; margin-bottom: 18px; font-size: 14px; }
+  .facts dt { color: var(--ink-3); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .facts dd { margin: 0; font-weight: 500; }
+  .facts > div { display: grid; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border: 1px solid var(--accent); color: var(--accent); }
+  .luma { grid-column: 9 / span 4; }
+  .luma .frame { border: 1px solid var(--ink); background: #fff; }
+  .luma .cap { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+
+  /* timeline */
+  .tl { grid-column: 1 / -1; position: relative; height: 170px; margin-top: 80px; border-top: 1px solid var(--ink); }
+  .tl .yr { position: absolute; top: 0; height: 100%; border-left: 1px solid var(--rule); padding: 8px 0 0 8px; font-size: 13px; font-weight: 600; }
+  .tl .ev { position: absolute; top: 44px; transform: translateX(-50%); text-align: center; width: 130px; text-decoration: none; z-index: 1; }
+  .tl .ev i { display: block; width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 10px; background: var(--ink); }
+  .tl .ev.future i { background: var(--bg); border: 2px solid var(--accent); }
+  .tl .ev.lo span { margin-top: 34px; }
+  .tl .ev.lo::before { content: ""; position: absolute; left: 50%; top: 18px; height: 30px; border-left: 1px dotted var(--ink-3); }
+  .tl .ev span { font-size: 12px; font-weight: 600; line-height: 1.2; display: block; background: var(--bg); }
+  .tl .today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+  .tl .today span { position: absolute; bottom: 2px; right: 8px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .tl .ev small { font-size: 11px; color: var(--ink-3); }
+  .tl .ev:hover span { color: var(--accent); }
+
+  /* archive table */
+  .arch { grid-column: 1 / -1; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); padding: 0 12px 10px 0; border-bottom: 1px solid var(--ink); }
+  tbody.row { cursor: pointer; }
+  tbody.row > tr.main td { padding: 20px 12px 20px 0; border-bottom: 1px solid var(--rule); vertical-align: top; transition: background .15s; }
+  tbody.row:hover > tr.main td { background: #efede6; }
+  tbody.row[aria-expanded="true"] > tr.main td { border-bottom-color: transparent; }
+  .t-no { width: 60px; font-weight: 600; color: var(--ink-3); }
+  .t-date { width: 150px; font-weight: 600; }
+  .t-title { font-size: 24px; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
+  .t-title small { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); margin-top: 6px; }
+  .t-sp { width: 240px; font-size: 14px; color: var(--ink-2); }
+  .t-fmt { width: 120px; font-size: 14px; }
+  .t-rec { width: 120px; text-align: right; font-size: 14px; font-weight: 600; }
+  .t-tog { width: 36px; text-align: right; font-size: 22px; font-weight: 300; transition: transform .2s; }
+  tbody.row[aria-expanded="true"] .t-tog { transform: rotate(45deg); color: var(--accent); }
+  tr.detail { display: none; }
+  tbody.row[aria-expanded="true"] tr.detail { display: table-row; }
+  tr.detail > td { padding: 0 0 40px; border-bottom: 1px solid var(--ink); }
+  .det { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); }
+  .det .cover { grid-column: 2 / span 3; }
+  .det .cover img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--ink); }
+  .det .cover .btn { margin-top: 12px; width: 100%; justify-content: space-between; }
+  .det .ag { grid-column: 6 / span 7; }
+  .ag-item { display: grid; grid-template-columns: 110px 1fr; gap: var(--g); padding: 14px 0; border-top: 1px solid var(--rule); }
+  .ag-item:first-child { border-top: 1px solid var(--ink); }
+  .ag-item .tm { font-weight: 600; font-size: 14px; }
+  .ag-item h4 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+  .ag-item h4 em { display: block; font-weight: 400; color: var(--ink-2); font-style: normal; font-size: 15px; }
+  .ag-item.break h4 { font-weight: 400; color: var(--ink-3); font-size: 15px; }
+  .ag-item .who { font-size: 14px; color: var(--accent); font-weight: 500; margin-top: 4px; }
+  .ag-item p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); max-width: 70ch; }
+  .seek { all: unset; cursor: pointer; font-size: 12px; font-weight: 600; border-bottom: 1px solid currentColor; margin-left: 10px; color: var(--ink); }
+  .seek:hover { color: var(--accent); }
+
+  /* recordings */
+  .recs { grid-column: 1 / -1; }
+  .rec { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); padding: 28px 0; border-top: 1px solid var(--rule); }
+  .rec:first-child { border-top: 1px solid var(--ink); }
+  .rec .idx { grid-column: span 1; font-size: 14px; font-weight: 600; }
+  .rec .player { grid-column: 2 / span 5; position: relative; aspect-ratio: 16/9; background: var(--ink); overflow: hidden; }
+  .rec .player img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .4s; }
+  .rec:hover .player img { filter: none; }
+  .rec .player .play { all: unset; cursor: pointer; position: absolute; left: 0; bottom: 0; background: var(--accent); color: #fff; padding: 12px 16px; font-weight: 600; font-size: 14px; display: flex; gap: 10px; }
+  .rec .player .play:hover { background: var(--ink); }
+  .rec .txt { grid-column: 8 / span 5; }
+  .rec h3 { margin: 6px 0 16px; font-size: 34px; letter-spacing: -.035em; line-height: 1; font-weight: 700; }
+  .chap { list-style: none; padding: 0; margin: 0; }
+  .chap li button { all: unset; cursor: pointer; display: grid; grid-template-columns: 72px 1fr; gap: 12px; width: 100%; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14.5px; }
+  .chap li button:hover { color: var(--accent); }
+  .chap li button span:first-child { font-weight: 600; }
+
+  /* speakers */
+  .sp-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--g); row-gap: 48px; }
+  .sp img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .4s; }
+  .sp:hover img { filter: grayscale(0); }
+  .sp .no { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--ink); }
+  .sp h4 { margin: 12px 0 4px; font-size: 22px; letter-spacing: -.025em; font-weight: 600; }
+  .sp p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .sp ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .sp li { padding: 4px 0; border-top: 1px solid var(--rule); }
+
+  /* about */
+  .about-l { grid-column: 2 / span 5; font-size: 22px; line-height: 1.35; letter-spacing: -.012em; }
+  .about-l p { margin: 0 0 20px; }
+  .about-r { grid-column: 8 / span 5; }
+  .topics { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: var(--g); }
+  .topics li { padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 500; break-inside: avoid; }
+  .topics li::before { content: counter(t, decimal-leading-zero); counter-increment: t; color: var(--accent); margin-right: 14px; font-weight: 600; font-size: 13px; }
+  .topics { counter-reset: t; }
+  .cfp { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); background: var(--accent); color: #fff; padding: 56px 0; margin-top: 96px; }
+  .cfp .q { grid-column: 2 / span 6; font-size: clamp(48px, 6.4vw, 104px); font-weight: 700; line-height: .9; letter-spacing: -.05em; }
+  .cfp .t { grid-column: 9 / span 3; align-self: end; }
+  .cfp .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .cfp .btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  footer { padding: 80px 0 32px; }
+  footer .giant { grid-column: 1 / -1; font-size: clamp(64px, 13.4vw, 228px); font-weight: 800; letter-spacing: -.065em; line-height: .8; margin: 0 0 32px; }
+  footer .giant span { color: var(--accent); }
+  footer .col { grid-column: span 3; font-size: 14px; border-top: 1px solid var(--ink); padding-top: 10px; }
+  footer .col a { display: block; text-decoration: none; padding: 2px 0; }
+  footer .col a:hover { color: var(--accent); }
+
+  @media (max-width: 1000px) {
+    .wrap { width: calc(100% - 32px); }
+    header nav { display: none; }
+    .wm { grid-column: span 8; } .sub { grid-column: span 4; }
+    .hero .intro, .hero .next-mini, .prog, .luma, .about-l, .about-r, .cfp .q, .cfp .t, footer .col { grid-column: 1 / -1; }
+    .hero .next-mini { margin-top: 32px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .sec-h .n, .sec-h h2, .sec-h p { grid-column: 1 / -1; }
+    .p-item { grid-template-columns: 1fr; }
+    .luma { margin-top: 32px; }
+    .t-sp, .t-fmt, .t-no { display: none; }
+    .det .cover, .det .ag, .rec .idx, .rec .player, .rec .txt { grid-column: 1 / -1; }
+    .rec .txt { margin-top: 16px; }
+    .sp-grid { grid-template-columns: repeat(2, 1fr); }
+    .tl { display: none; }
+    .cfp { padding: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap grid">
+    <a class="wm" href="#"><img src="assets/img/logo.png" alt="">GenAIClub.ro</a>
+    <nav>
+      <a href="#programme"><span>01</span>Programme</a>
+      <a href="#archive"><span>02</span>Archive</a>
+      <a href="#recordings"><span>03</span>Recordings</a>
+      <a href="#speakers"><span>04</span>Speakers</a>
+      <a href="#about"><span>05</span>About</a>
+    </nav>
+    <div class="sub"><a class="btn" id="sub" target="_blank" rel="noopener">Subscribe <span class="arr">→</span></a></div>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap grid">
+    <h1>Generative AI,<br>in practice<span class="o">.</span></h1>
+    <div class="meta">
+      <p class="intro" id="intro"></p>
+      <div class="next-mini" id="next-mini"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section id="programme">
+    <div class="wrap grid">
+      <div class="sec-h"><span class="n">01</span><h2>Programme</h2><p>Upcoming editions. Free to attend, online and in Iași. Registration and reminders through Luma.</p></div>
+      <div class="prog" id="prog"></div>
+      <aside class="luma">
+        <div class="cap"><span class="lbl">Live calendar · Luma</span><a id="luma-open" target="_blank" rel="noopener">Open ↗</a></div>
+        <div class="frame" id="luma-embed"></div>
+      </aside>
+      <div class="tl" id="tl"></div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="wrap grid">
+      <div class="sec-h"><span class="n">02</span><h2>Archive</h2><p>Every past edition with its description, full agenda and abstracts. Select a row to expand.</p></div>
+      <div class="arch">
+        <table>
+          <thead><tr><th>No.</th><th>Date</th><th>Edition</th><th>Speakers</th><th>Format</th><th style="text-align:right">Recording</th><th></th></tr></thead>
+          <tbody id="arch-body" hidden></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="recordings">
+    <div class="wrap grid">
+      <div class="sec-h"><span class="n">03</span><h2>Recordings</h2><p>Full livestreams on <a id="yt" target="_blank" rel="noopener">YouTube</a>. Chapters jump straight to each talk.</p></div>
+      <div class="recs" id="recs"></div>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <div class="wrap grid">
+      <div class="sec-h"><span class="n">04</span><h2>Speakers</h2><p>Practitioners and Microsoft MVPs who have presented at GenAIClub.ro.</p></div>
+      <div class="sp-grid" id="sp"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap grid">
+      <div class="sec-h"><span class="n">05</span><h2>About</h2><p>Founded in 2024 in Iași, Romania.</p></div>
+      <div class="about-l" id="about-l"></div>
+      <div class="about-r"><div class="lbl" style="margin-bottom:12px">Topics we cover</div><ol class="topics" id="topics"></ol></div>
+    </div>
+    <div class="wrap grid">
+      <div class="cfp">
+        <div class="q">There will be blunders.</div>
+        <div class="t">
+          <p class="lbl" style="opacity:.8">Call for speakers</p>
+          <p style="font-size:18px;line-height:1.35;margin:0 0 24px">Show us something real you've built with Generative AI. 30 minutes, online or in Iași. Hosting venues also welcome.</p>
+          <a class="btn" id="cfp" target="_blank" rel="noopener">Propose a talk <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div class="giant">GenAIClub<span>.ro</span></div>
+    <div class="col"><span class="lbl muted">Follow</span><a id="f-luma" target="_blank" rel="noopener">Luma ↗</a><a id="f-yt" target="_blank" rel="noopener">YouTube ↗</a><a id="f-li" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div class="col"><span class="lbl muted">Index</span><a href="#programme">Programme</a><a href="#archive">Archive</a><a href="#recordings">Recordings</a><a href="#speakers">Speakers</a></div>
+    <div class="col"><span class="lbl muted">Contribute</span><a href="#about">Propose a talk</a><a href="#about">Host an edition</a><a href="#about">Sponsor</a></div>
+    <div class="col"><span class="lbl muted">Colophon</span><span style="display:block;padding:2px 0">© <span id="yr"></span> Romanian GenAI Hub<br>Set in Inter Tight. Times in Europe/Bucharest.</span></div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/genai.js"></script>
+<script>
+  const esc = G.esc, L = G.links, $ = (s) => document.querySelector(s);
+  const pad = (n) => String(n).padStart(2, "0");
+  const dot = (iso) => { const p = G.parts(iso); return `${p.d}.${p.mm}.${p.y}`; };
+  const fmtLabel = { online: "Online", offline: "In person", hybrid: "Hybrid" };
+
+  $("#intro").textContent = G.data.about.short + " Talks, live demos and honest lessons from people building with LLMs.";
+  const st = G.stats();
+  $("#stats").innerHTML = [["Editions", st.events], ["Talks", st.talks], ["Hours recorded", st.hours], ["Speakers", st.speakers], ["Since", st.since]]
+    .map(([l, n]) => `<div><span class="lbl muted">${l}</span><b class="num">${n}</b></div>`).join("");
+
+  const next = G.next();
+  if (next) {
+    const p = G.parts(next.start_at);
+    $("#next-mini").innerHTML = `
+      <div class="d num">${p.d}.${p.mm}<small>${p.weekday}, ${p.y}</small></div>
+      <div>
+        <span class="lbl acc">Next edition</span>
+        <div style="font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:4px">${esc(next.name)}</div>
+        <div class="muted" style="font-size:14px;margin-top:4px">${G.timeRange(next)} · ${esc(G.where(next))}</div>
+        <div class="cd num" id="cd"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" ${G.registerAttrs(next)}>Get notified <span class="arr">→</span></a><button class="btn line" data-ics="${next.id}">Add to calendar</button></div>
+      </div>`;
+    G.tick(() => { const c = G.countdown(next.start_at); $("#cd").innerHTML = [["Days", c.days], ["Hrs", c.hours], ["Min", c.minutes], ["Sec", c.seconds]].map(([l, n]) => `<div><b>${pad(n)}</b><span>${l}</span></div>`).join(""); });
+  }
+
+  $("#prog").innerHTML = G.upcoming().map((e) => {
+    const p = G.parts(e.start_at);
+    return `<article class="p-item">
+      <div><div class="big num">${p.d}<span>.</span>${p.mm}</div><div class="yy lbl">${p.weekday} · ${p.y}</div></div>
+      <div>
+        <span class="lbl muted">${esc(e.edition)}</span>
+        <h3>${esc(e.name)}</h3>
+        <p>${esc(e.summary)}</p>
+        <dl class="facts"><div><dt>Time</dt><dd>${G.timeRange(e)}</dd></div><div><dt>Venue</dt><dd>${esc(G.where(e))}</dd></div><div><dt>Format</dt><dd>${fmtLabel[e.location_type]}</dd></div></dl>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a class="btn" ${G.registerAttrs(e)}>${e.placeholder ? "Notify me" : "Register"} <span class="arr">→</span></a>
+          <button class="btn line" data-ics="${e.id}">.ics</button>
+          ${e.status ? `<span class="pill">${esc(e.status)}</span>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  $("#luma-embed").innerHTML = G.lumaEmbed(520);
+
+  /* timeline */
+  const t0 = new Date("2024-01-01").getTime(), t1 = new Date("2027-12-31").getTime();
+  const pos = (iso) => (((new Date(iso).getTime() - t0) / (t1 - t0)) * 100).toFixed(2) + "%";
+  $("#tl").innerHTML = [2024, 2025, 2026, 2027].map((y) => `<div class="yr" style="left:${pos(`${y}-01-01`)}">${y}</div>`).join("") +
+    `<div class="today" style="left:${pos(new Date().toISOString())}"><span>Today ${G.parts(new Date().toISOString()).day} ${G.parts(new Date().toISOString()).m}</span></div>` +
+    G.events.map((e, i) => `<a class="ev ${G.upcoming().includes(e) ? "future" : ""} ${i % 2 ? "lo" : ""}" href="${G.upcoming().includes(e) ? "#programme" : `#a-${e.id}`}" style="left:${pos(e.start_at)}"><i></i><span>${esc(G.title(e))}<br><small>${G.parts(e.start_at).m} ${G.parts(e.start_at).y}</small></span></a>`).join("");
+
+  /* archive */
+  const past = G.past();
+  const tbody = $("#arch-body");
+  tbody.insertAdjacentHTML("afterend", past.map((e, i) => {
+    const n = past.length - i;
+    return `<tbody class="row" id="a-${e.id}" aria-expanded="${i === 0}">
+      <tr class="main" tabindex="0">
+        <td class="t-no num">${pad(n)}</td>
+        <td class="t-date num">${dot(e.start_at)}</td>
+        <td class="t-title">${esc(e.name)}<small>${esc(e.kicker)}</small></td>
+        <td class="t-sp">${esc(G.speakerIds(e).map((id) => G.speaker(id).name).join(", "))}</td>
+        <td class="t-fmt">${fmtLabel[e.location_type]}<br><span class="muted">${esc(G.where(e))}</span></td>
+        <td class="t-rec num">${e.recording ? G.duration(e.recording.minutes) : '<span class="muted">—</span>'}</td>
+        <td class="t-tog">+</td>
+      </tr>
+      <tr class="detail"><td colspan="7"><div class="det">
+        <div class="cover">
+          <img src="${e.cover}" alt="${esc(e.name)} poster" loading="lazy">
+          ${e.recording ? `<button class="btn" data-play="${e.recording.youtube}" data-into="#r-${e.id}">Watch recording <span class="arr">▶</span></button>` : `<div class="lbl muted" style="margin-top:12px">${esc(e.recording_note || "Not recorded")}</div>`}
+          ${e.url ? `<a class="btn line" style="margin-top:8px;width:100%;justify-content:space-between" href="${e.url}" target="_blank" rel="noopener">Luma event page <span class="arr">↗</span></a>` : ""}
+        </div>
+        <div class="ag">
+          <p style="font-size:20px;line-height:1.35;letter-spacing:-.01em;margin:0 0 24px">${esc(e.summary)}</p>
+          <div class="lbl" style="margin-bottom:8px">Agenda${e.guest_count ? ` <span class="muted">· ${e.guest_count} attended</span>` : ""}</div>
+          ${e.agenda.map((a) => `<div class="ag-item ${a.kind || ""}">
+            <span class="tm num">${a.start ? `${a.start}–${a.end}` : "—"}</span>
+            <div><h4>${esc(a.title)}${a.subtitle ? `<em>${esc(a.subtitle)}</em>` : ""}</h4>
+              ${a.speakers ? `<div class="who">${esc(G.names(a.speakers, "name"))}${a.note ? ` <span class="muted">${esc(a.note)}</span>` : ""}${a.t != null && e.recording ? `<button class="seek" data-play="${e.recording.youtube}" data-t="${a.t}" data-into="#r-${e.id}">▶ ${G.clock(a.t)}</button>` : ""}</div>` : ""}
+              ${a.abstract ? `<p>${esc(a.abstract)}</p>` : ""}</div>
+          </div>`).join("")}
+        </div>
+      </div></td></tr>
+    </tbody>`;
+  }).join(""));
+  document.addEventListener("click", (ev) => {
+    const tr = ev.target.closest("tr.main");
+    if (!tr) return;
+    const tb = tr.parentElement;
+    tb.setAttribute("aria-expanded", tb.getAttribute("aria-expanded") !== "true");
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && ev.target.matches("tr.main")) ev.target.click(); });
+  document.querySelectorAll('.tl a[href^="#a-"]').forEach((a) => a.addEventListener("click", () => $(a.getAttribute("href")).setAttribute("aria-expanded", "true")));
+
+  /* recordings */
+  $("#recs").innerHTML = G.recorded().map((e, i) => `
+    <article class="rec">
+      <span class="idx num">R/${pad(i + 1)}</span>
+      <div class="player" data-player id="r-${e.id}">
+        <img src="${G.ytThumb(e.recording.youtube)}" alt="" loading="lazy">
+        <button class="play" data-play="${e.recording.youtube}">▶ Play · ${G.duration(e.recording.minutes)}</button>
+      </div>
+      <div class="txt">
+        <span class="lbl muted">${dot(e.start_at)} · ${esc(e.edition)}</span>
+        <h3>${esc(e.name)}</h3>
+        <ul class="chap">${G.talks(e).map((a) => `<li><button data-play="${e.recording.youtube}" data-t="${a.t || 0}" data-into="#r-${e.id}"><span class="num">${a.t != null ? G.clock(a.t) : "—"}</span><span>${esc(a.title)} <span class="muted">— ${esc(G.names(a.speakers, "name"))}</span></span></button></li>`).join("")}</ul>
+      </div>
+    </article>`).join("");
+
+  /* speakers */
+  $("#sp").innerHTML = G.allSpeakers().map((p, i) => `
+    <div class="sp">
+      <img src="${p.photo}" alt="${esc(p.name)}" loading="lazy">
+      <div class="no"><span>S/${pad(i + 1)}</span><span class="muted">${p.host ? "Host · " : ""}${p.talks.length} talk${p.talks.length === 1 ? "" : "s"}</span></div>
+      <h4>${esc(p.name)}</h4><p>${esc(p.title)}</p>
+      <ul>${p.talks.map((t) => `<li><span class="muted num">${G.parts(t.event.start_at).y}</span> &nbsp;${esc(t.item.title)}</li>`).join("")}</ul>
+    </div>`).join("");
+
+  $("#about-l").innerHTML = `<p>${esc(G.data.about.short)}</p><p class="muted">${esc(G.data.about.long)}</p>`;
+  $("#topics").innerHTML = G.data.about.topics.map((t) => `<li>${esc(t)}</li>`).join("");
+  [["#sub", L.luma], ["#luma-open", L.luma], ["#yt", L.youtube], ["#cfp", L.linkedin], ["#f-luma", L.luma], ["#f-yt", L.youtube], ["#f-li", L.linkedin]].forEach(([q, h]) => ($(q).href = h));
+  $("#yr").textContent = new Date().getFullYear();
+  G.init();
+</script>
+</body>
+</html>
