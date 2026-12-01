@@ -1,0 +1,5 @@
+{{- $name := .Param "venue.name" | default "Online" -}}
+{{- $city := .Param "venue.city" -}}
+{{- $w := $name -}}
+{{- if and (eq .Params.location "in-person") $city -}}{{- $w = printf "%s, %s" $name $city -}}{{- end -}}
+{{- return $w -}}

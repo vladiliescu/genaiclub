@@ -1,0 +1,5 @@
+{{- /* seconds -> "1:15:02" / "15:02" */ -}}
+{{- $h := div . 3600 -}}{{- $m := mod (div . 60) 60 -}}{{- $s := mod . 60 -}}
+{{- $out := printf "%d:%02d" $m $s -}}
+{{- if $h -}}{{- $out = printf "%d:%02d:%02d" $h $m $s -}}{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,10 @@
+{{- /* git log of past events. dict "pages" <events> "inline" bool */ -}}
+{{- $ev := partialCached "events.html" site -}}
+<div class="log">
+  {{- range $i, $p := .pages }}
+  {{ partial "event/commit.html" (dict "page" $p "head" (eq $i 0) "inline" $.inline) }}
+  {{- end }}
+  {{- range first 1 $ev.all }}
+  <div class="commit"><div class="graph"><i style="border-color:var(--fg-3)"></i></div><div class="cbody c-3" style="padding-top:6px">(root) init: first commit, {{ .Date.Format "2 Jan 2006" }}</div></div>
+  {{- end }}
+</div>

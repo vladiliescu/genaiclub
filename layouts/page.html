@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="crumbs"><a href="{{ site.Home.RelPermalink }}">~</a>/<span class="c-2">{{ .File.ContentBaseName }}</span></div>
+<article class="ev-head" style="grid-template-columns:1fr">
+  <div>
+    <div class="prompt">:<span>~</span>$ cat {{ .File.ContentBaseName }}.md</div>
+    <h1>{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</article>
+{{ end }}

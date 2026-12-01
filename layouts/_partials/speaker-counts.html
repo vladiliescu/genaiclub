@@ -1,0 +1,8 @@
+{{- /* speaker id -> number of agenda items across all published events */ -}}
+{{- $c := dict -}}
+{{- range (partialCached "events.html" site).all -}}
+  {{- range .Params.agenda -}}
+    {{- range .speakers -}}{{- $c = merge $c (dict . (add (index $c . | default 0) 1)) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $c -}}

@@ -1,0 +1,26 @@
+{{- /* Agenda in a terminal box. dict "page" <event> "into" <player selector> */ -}}
+{{- $p := .page -}}
+{{- $into := .into -}}
+{{- $rec := partial "event/recording.html" $p -}}
+<div class="term">
+{{- range $i, $a := $p.Params.agenda }}
+  <div class="ag {{ $a.kind }}">
+    <span class="t">{{ if $a.start }}{{ $a.start }}–{{ $a.end }}{{ else }}--:--{{ end }}</span>
+    <div>
+      <div class="ti">{{ $a.title }}{{ with $a.subtitle }} <span class="c-3">— {{ . }}</span>{{ end }}</div>
+      {{- if or $a.speakers $a.note (and $a.at $rec) }}
+      <div class="sp">
+        {{- range $a.speakers }}{{ $s := partial "speaker.html" . }}<a href="{{ site.Home.RelPermalink }}#sp-{{ $s.id }}" title="{{ $s.name }}">@{{ $s.id }}</a> {{ end -}}
+        {{- with $a.note }}<span class="c-3">{{ . }}</span>{{ end -}}
+        {{- if and $a.at $rec }}{{ $t := partial "secs.html" $a.at -}}
+        <a class="seek" href="{{ partial "yt.html" (dict "id" $rec.youtube "t" $t) }}" target="_blank" rel="noopener" data-play="{{ $rec.youtube }}" data-t="{{ $t }}" data-into="{{ $into }}">[seek {{ partial "clock.html" $t }}]</a>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{- with $a.abstract }}
+      <div class="ab">{{ . }}</div>
+      {{- end }}
+    </div>
+  </div>
+{{- end }}
+</div>

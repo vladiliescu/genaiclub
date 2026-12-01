@@ -1,0 +1,57 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $isEvent := and .IsPage (eq .Section "events") }}
+{{- $title := printf "%s · %s" .Title site.Title }}
+{{- if .IsHome }}{{ $title = printf "%s — ~/console" site.Title }}{{ end }}
+{{- $desc := .Description | default site.Params.description }}
+{{- if $isEvent }}{{ $desc = .Summary | plainify | htmlUnescape | strings.TrimSpace }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with resources.Get "img/logo.png" }}
+<link rel="icon" href="{{ (.Resize "64x64 png").RelPermalink }}">
+<link rel="apple-touch-icon" href="{{ (.Resize "180x180 png").RelPermalink }}">
+{{- end }}
+<meta name="theme-color" content="#0a0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+{{- with resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- $og := (resources.Get "img/logo.png").Resize "512x png" }}
+{{- if $isEvent }}{{ $og = (partial "event/art.html" .).Fill "1200x630 jpg Center" }}{{ end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ cond $isEvent "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta name="twitter:card" content="{{ cond $isEvent "summary_large_image" "summary" }}">
+{{- with .OutputFormats.Get "calendar" }}
+<link rel="alternate" type="text/calendar" href="{{ .RelPermalink }}" title="Add to calendar">
+{{- end }}
+{{- if $isEvent }}
+{{- $end := partial "event/end.html" . }}
+{{- $mode := dict "online" "OnlineEventAttendanceMode" "in-person" "OfflineEventAttendanceMode" "hybrid" "MixedEventAttendanceMode" }}
+{{- $loc := dict "@type" "VirtualLocation" "url" (.Param "luma.url" | default site.Params.links.youtube) }}
+{{- if ne .Params.location "online" }}
+{{- $loc = dict "@type" "Place" "name" (.Param "venue.name") "address" (printf "%s, %s" (.Param "venue.address" | default "") (.Param "venue.city" | default "") | strings.Trim ", ") }}
+{{- end }}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "Event"
+  "name" .Title
+  "description" $desc
+  "startDate" (.Date.Format "2006-01-02T15:04:05-07:00")
+  "endDate" ($end.Format "2006-01-02T15:04:05-07:00")
+  "eventStatus" "https://schema.org/EventScheduled"
+  "eventAttendanceMode" (printf "https://schema.org/%s" (index $mode (.Params.location | default "online")))
+  "location" $loc
+  "image" $og.Permalink
+  "isAccessibleForFree" true
+  "url" .Permalink
+  "organizer" (dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink)
+}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}

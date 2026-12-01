@@ -1,0 +1,11 @@
+{{- /* Talks as clickable chapters. dict "page" <event> "into" <player selector> */ -}}
+{{- $p := .page -}}
+{{- $into := .into -}}
+{{- $rec := partial "event/recording.html" $p -}}
+<ul class="chap">
+{{- range partial "event/talks.html" $p }}
+  {{- $t := 0 }}{{ with .at }}{{ $t = partial "secs.html" . }}{{ end }}
+  {{- $names := partial "names.html" .speakers }}
+  <li><a href="{{ partial "yt.html" (dict "id" $rec.youtube "t" $t) }}" target="_blank" rel="noopener" data-play="{{ $rec.youtube }}" data-t="{{ $t }}" data-into="{{ $into }}" data-cmd="{{ .title }} — {{ $names }}" data-cmd-group="{{ if .at }}▶ {{ partial "clock.html" $t }}{{ else }}talk{{ end }}" data-cmd-kind="talk"><span>{{ if .at }}{{ partial "clock.html" $t }}{{ else }}--:--{{ end }}</span><span>{{ .title }} <span class="c-3">· {{ $names }}</span></span></a></li>
+{{- end }}
+</ul>

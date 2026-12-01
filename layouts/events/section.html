@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $ev := partialCached "events.html" site }}
+<div class="crumbs"><a href="{{ site.Home.RelPermalink }}">~</a>/<span class="c-2">events</span></div>
+<div class="ev-head" style="grid-template-columns:1fr">
+  <div>
+    <div class="prompt">:<span>~</span>$ ls -la events/</div>
+    <h1>{{ .Title }}<span class="c-y">/</span></h1>
+    <div class="lede"><p>{{ .Description }}</p></div>
+  </div>
+</div>
+<section id="next">
+  <div class="sh"><h2><span class="cmd">luma events</span> --upcoming</h2><p>Free · registration on Luma · times in {{ site.Params.timezone }}</p></div>
+  {{ partial "upcoming-table.html" $ev.upcoming }}
+</section>
+<section id="log">
+  <div class="sh"><h2><span class="cmd">git log</span> --graph events/</h2><p>{{ len $ev.past }} editions, newest first</p></div>
+  {{ partial "log.html" (dict "pages" $ev.past "inline" false) }}
+</section>
+{{ end }}

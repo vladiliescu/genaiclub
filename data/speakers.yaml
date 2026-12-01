@@ -1,0 +1,51 @@
+# Everyone who has spoken at GenAIClub.ro, in display order.
+#
+#   id:       short handle used in event agendas (speakers: [vlad])
+#   name:     full name
+#   short:    optional shorter name for tight spots
+#   title:    one line under the name
+#   photo:    file in assets/speakers/ (square, 400px+ is plenty)
+#   linkedin, github: optional profile links
+#   host:     true for organisers
+
+- id: vlad
+  name: Vlad Iliescu
+  title: Microsoft MVP, Azure AI Foundry
+  photo: vlad.jpg
+  linkedin: https://www.linkedin.com/in/vladiliescu
+  github: https://github.com/vladiliescu
+  host: true
+
+- id: mihaela
+  name: Mihaela Ghidersa-Pintilei
+  short: Mihaela Ghidersa
+  title: Microsoft MVP, Web Development & .NET
+  photo: mihaela.jpg
+  linkedin: https://www.linkedin.com/in/ghidersam/
+
+- id: daniel
+  name: Daniel Costea
+  title: Microsoft MVP, Azure AI Foundry & .NET
+  photo: daniel.jpg
+  linkedin: https://www.linkedin.com/in/danielcostea/
+
+- id: andrei
+  name: Andrei Ignat
+  title: Microsoft MVP, .NET & Web Development
+  photo: andrei.jpg
+  linkedin: https://www.linkedin.com/in/ignatandrei/
+
+- id: andre
+  name: André Melancia
+  title: Guest speaker · Copilot Studio
+  photo: andre.jpg
+
+- id: luis
+  name: Luis Beltrán
+  title: Guest speaker · Azure AI Studio
+  photo: luis.jpg
+
+- id: marcin
+  name: Marcin Gąstoł
+  title: Guest speaker · GitHub Copilot
+  photo: marcin.jpg

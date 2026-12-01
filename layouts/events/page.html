@@ -1,0 +1,112 @@
+{{ define "main" }}
+{{- $p := . }}
+{{- $slug := .File.ContentBaseName }}
+{{- $rec := partial "event/recording.html" . }}
+{{- $up := partial "event/is-upcoming.html" . }}
+{{- $end := partial "event/end.html" . }}
+{{- $talks := partial "event/talks.html" . }}
+{{- $counts := partialCached "speaker-counts.html" site }}
+{{- $art := (partial "event/art.html" .).Fill "720x540 webp Center" }}
+<div class="crumbs"><a href="{{ site.Home.RelPermalink }}">~</a>/<a href="{{ .Parent.RelPermalink }}">events</a>/<span class="c-2">{{ $slug }}</span></div>
+
+<header class="ev-head">
+  <div>
+    <div class="cline"><span class="hash c-y">commit {{ partial "event/hash.html" . }}</span> <span class="ref">(tag: {{ partial "event/edition-tag.html" . }}{{ if $rec }}, origin/youtube{{ end }}{{ if $up }}, <b>upcoming</b>{{ end }})</span></div>
+    <h1>{{ .Title }}</h1>
+    <dl class="kv">
+      <dt>date</dt><dd>{{ .Date.Format "Monday, 2 January 2006" }}</dd>
+      <dt>time</dt><dd>{{ .Date.Format "15:04" }}–{{ $end.Format "15:04 MST" }}</dd>
+      <dt>where</dt><dd>{{ partial "event/where.html" . }}{{ with .Param "venue.address" }} <span class="c-3">· {{ . }}</span>{{ end }}{{ with .Param "venue.map" }} <a href="{{ . }}" target="_blank" rel="noopener">map ↗</a>{{ end }}</dd>
+      {{- with .Params.kicker }}<dt>theme</dt><dd>{{ . }}</dd>{{ end }}
+      {{- if $up }}
+      {{- with .Params.status }}<dt>status</dt><dd class="c-g">{{ . }}</dd>{{ end }}
+      <dt>starts in</dt><dd class="c-g" data-countdown="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-end="{{ $end.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 Jan 15:04" }}</dd>
+      {{- else }}
+      <dt>talks</dt><dd>{{ len $talks }}{{ with .Params.guests }} · {{ . }} guests{{ end }}</dd>
+      {{- end }}
+      <dt>cost</dt><dd class="c-g">free</dd>
+    </dl>
+    <div class="lede">{{ .Content }}</div>
+    {{ partial "event/tags.html" . }}
+    <div class="row">
+      {{- if $up }}
+      {{ partial "event/register.html" (dict "page" . "class" "btn primary") }}
+      {{ partial "event/ics.html" (dict "page" . "class" "btn") }}
+      {{- end }}
+      {{- with $rec }}
+      <a class="btn primary" href="#watch" data-play="{{ .youtube }}" data-into="#player">▶ watch · {{ partial "duration.html" (int .minutes) }}</a>
+      {{- end }}
+      {{- if not $up }}{{ with $p.Param "luma.url" }}
+      <a class="btn" href="{{ . }}" target="_blank" rel="noopener">luma ↗</a>
+      {{- end }}{{ end }}
+      {{- with .Params.slides }}
+      <a class="btn" href="{{ . }}" target="_blank" rel="noopener">slides ↗</a>
+      {{- end }}
+      {{- with .Params.code }}
+      <a class="btn" href="{{ . }}" target="_blank" rel="noopener">code ↗</a>
+      {{- end }}
+    </div>
+  </div>
+  <div class="art"><img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt=""></div>
+</header>
+
+{{- with $rec }}
+<section id="watch">
+  <div class="sh">
+    <h2><span class="cmd">mpv</span> recordings/{{ $slug }}.mp4</h2>
+    <p>{{ partial "duration.html" (int .minutes) }} · <a href="{{ partial "yt.html" (dict "id" .youtube) }}" target="_blank" rel="noopener">open on youtube ↗</a></p>
+  </div>
+  <div class="ev-watch">
+    <div class="player" data-player id="player">
+      <img src="{{ partial "event/thumb.html" $p }}" alt="" width="960" height="540">
+      <a class="play" href="{{ partial "yt.html" (dict "id" .youtube) }}" target="_blank" rel="noopener" data-play="{{ .youtube }}" aria-label="Play {{ $p.Title }}" data-cmd="play {{ $p.LinkTitle }}" data-cmd-group="▶ {{ partial "duration.html" (int .minutes) }}" data-cmd-kind="play"><span>▶ play</span></a>
+      <span class="len">{{ partial "clock.html" (mul (int .minutes) 60) }}</span>
+    </div>
+    {{- with $talks }}
+    <div class="pane">
+      <header><span>chapters</span><span>{{ len . }}</span></header>
+      <div class="body">{{ partial "event/chapters.html" (dict "page" $p "into" "#player") }}</div>
+    </div>
+    {{- end }}
+  </div>
+  {{- with $p.Params.recording_note }}<p class="note">// {{ . }}</p>{{ end }}
+</section>
+{{- else }}
+{{- with .Params.recording_note }}<p class="note">// {{ . }}</p>{{ end }}
+{{- end }}
+
+{{- with .Params.agenda }}
+<section id="agenda">
+  <div class="sh"><h2><span class="cmd">genai show</span> {{ $slug }} --agenda</h2><p>times in {{ $p.Date.Format "MST" }}{{ if $rec }} · [seek] jumps the player{{ end }}</p></div>
+  {{ partial "event/agenda.html" (dict "page" $p "into" "#player") }}
+</section>
+{{- end }}
+
+{{- $ids := slice }}
+{{- range .Params.agenda }}{{ range .speakers }}{{ if not (in $ids .) }}{{ $ids = $ids | append . }}{{ end }}{{ end }}{{ end }}
+{{- with $ids }}
+<section id="speakers">
+  <div class="sh"><h2><span class="cmd">cat</span> speakers.json | jq 'map(select(.events | index("{{ $slug }}")))'</h2><p>{{ len . }} object{{ if ne (len .) 1 }}s{{ end }}</p></div>
+  <div class="ppl">
+    {{- range . }}
+    {{ partial "person.html" (dict "s" (partial "speaker.html" .) "n" (index $counts . | default 0)) }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- $all := (partialCached "events.html" site).all }}
+{{- $older := false }}{{ $newer := false }}
+{{- range $i, $e := $all }}{{ if eq $e.RelPermalink $p.RelPermalink }}
+  {{- if gt $i 0 }}{{ $older = index $all (sub $i 1) }}{{ end }}
+  {{- if lt $i (sub (len $all) 1) }}{{ $newer = index $all (add $i 1) }}{{ end }}
+{{- end }}{{ end }}
+{{- if or $older $newer }}
+<section>
+  <nav class="pager" aria-label="More editions">
+    {{- with $older }}<a class="older" href="{{ .RelPermalink }}"><span class="c-3">← git checkout HEAD~1</span><b>{{ .LinkTitle }}</b><span class="c-3">{{ .Date.Format "2 Jan 2006" }}</span></a>{{ end }}
+    {{- with $newer }}<a class="newer" href="{{ .RelPermalink }}"><span class="c-3">git checkout HEAD@{1} →</span><b>{{ .LinkTitle }}</b><span class="c-3">{{ .Date.Format "2 Jan 2006" }}</span></a>{{ end }}
+  </nav>
+</section>
+{{- end }}
+{{ end }}

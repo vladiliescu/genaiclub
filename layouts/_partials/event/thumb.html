@@ -1,0 +1,8 @@
+{{- /* Video thumbnail: thumb.* in the bundle, else YouTube's own. */ -}}
+{{- $u := "" -}}
+{{- with .Resources.GetMatch "thumb.*" -}}
+  {{- $u = (.Resize "960x webp").RelPermalink -}}
+{{- else -}}
+  {{- $u = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" (.Param "recording.youtube") -}}
+{{- end -}}
+{{- return $u -}}

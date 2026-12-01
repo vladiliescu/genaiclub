@@ -1,0 +1,15 @@
+{{- $h := site.Home.RelPermalink -}}
+<div class="bar">
+  <div class="wrap">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <a class="path" href="{{ $h }}">{{ with resources.Get "img/logo.png" }}{{ $l := .Resize "48x48 png" }}<img src="{{ $l.RelPermalink }}" alt="" width="24" height="24">{{ end }}<span>~/<b>genaiclub.ro</b>{{ with .Section }}<span class="c-3">/{{ . }}</span>{{ end }}</span></a>
+    <nav aria-label="Sections">
+      <a href="{{ $h }}#next" data-cmd="goto next event" data-cmd-group="nav">next</a>
+      <a href="{{ $h }}#log" data-cmd="goto git log (archive)" data-cmd-group="nav">log</a>
+      <a href="{{ $h }}#recordings" data-cmd="goto recordings" data-cmd-group="nav">recordings</a>
+      <a href="{{ $h }}#speakers" data-cmd="goto speakers" data-cmd-group="nav">speakers</a>
+      <a href="{{ $h }}#readme" data-cmd="goto call for speakers" data-cmd-group="nav">readme</a>
+    </nav>
+    <button class="kbd" type="button" data-open-pal aria-label="Open command palette">search or run <kbd>⌘</kbd><kbd>K</kbd></button>
+  </div>
+</div>

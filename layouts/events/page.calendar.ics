@@ -1,0 +1,22 @@
+{{- $end := partial "event/end.html" . -}}
+{{- $f := "20060102T150405Z" -}}
+{{- $reg := .Param "luma.url" | default site.Params.links.luma -}}
+{{- $loc := partial "event/where.html" . -}}
+{{- with .Param "venue.address" }}{{ $loc = printf "%s, %s" $loc . }}{{ end -}}
+{{- $desc := printf "%s\n\nDetails: %s\nRegister: %s" (.Summary | plainify | htmlUnescape | strings.TrimSpace) .Permalink $reg -}}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GenAIClub.ro//Website//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:{{ .File.ContentBaseName }}@genaiclub.ro
+DTSTAMP:{{ now.UTC.Format $f }}
+DTSTART:{{ .Date.UTC.Format $f }}
+DTEND:{{ $end.UTC.Format $f }}
+SUMMARY:{{ partial "ics-text.html" (printf "GenAIClub.ro · %s" .Title) }}
+DESCRIPTION:{{ partial "ics-text.html" $desc }}
+LOCATION:{{ partial "ics-text.html" $loc }}
+URL:{{ .Permalink }}
+END:VEVENT
+END:VCALENDAR

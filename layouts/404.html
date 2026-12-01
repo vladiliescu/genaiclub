@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="err">
+  <div class="prompt">:<span>~</span>$ cat ./this-page</div>
+  <h1>404<span class="tld">.</span><span class="cursor" aria-hidden="true"></span></h1>
+  <p class="c-2">cat: ./this-page: No such file or directory</p>
+  <div class="row" style="margin-top:22px">
+    <a class="btn primary" href="{{ site.Home.RelPermalink }}">cd ~</a>
+    <a class="btn" href="{{ (site.GetPage "/events").RelPermalink }}">ls events/</a>
+  </div>
+</div>
+{{ end }}

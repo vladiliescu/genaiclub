@@ -1,0 +1,4 @@
+{{- /* "Vlad Iliescu & Daniel Costea" from a list of speaker ids. */ -}}
+{{- $n := slice -}}
+{{- range . -}}{{- $s := partial "speaker.html" . -}}{{- $n = $n | append ($s.short | default $s.name) -}}{{- end -}}
+{{- return delimit $n " & " -}}

@@ -1,0 +1,10 @@
+{{- $ev := partialCached "events.html" site -}}
+{{- $mins := 0 -}}
+{{- $talks := 0 -}}
+{{- range $ev.past -}}
+  {{- with partial "event/recording.html" . -}}{{- $mins = add $mins (int .minutes) -}}{{- end -}}
+  {{- $talks = add $talks (len (partial "event/talks.html" .)) -}}
+{{- end -}}
+{{- $since := "" -}}
+{{- range first 1 $ev.all -}}{{- $since = .Date.Year -}}{{- end -}}
+{{- return dict "events" (len $ev.past) "talks" $talks "hours" (int (math.Round (div (float $mins) 60))) "minutes" $mins "speakers" (len site.Data.speakers) "since" $since -}}

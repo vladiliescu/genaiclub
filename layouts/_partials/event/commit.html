@@ -1,0 +1,46 @@
+{{- /* One "git log" entry. dict "page" <event> "head" bool "inline" bool (play in the home recordings grid) */ -}}
+{{- $p := .page -}}
+{{- $slug := $p.File.ContentBaseName -}}
+{{- $rec := partial "event/recording.html" $p -}}
+{{- $talks := partial "event/talks.html" $p -}}
+{{- $refs := slice -}}
+{{- if .head }}{{ $refs = $refs | append "<b>HEAD → main</b>" }}{{ end -}}
+{{- $refs = $refs | append (printf "tag: %s" (partial "event/edition-tag.html" $p)) -}}
+{{- if $rec }}{{ $refs = $refs | append "origin/youtube" }}{{ end -}}
+{{- $art := (partial "event/art.html" $p).Fill "440x330 webp Center" -}}
+<div class="commit" data-season="{{ $p.Params.season }}">
+  <div class="graph"><i></i></div>
+  <div class="cbody">
+    <div class="cline"><span class="hash">commit {{ partial "event/hash.html" $p }}</span> <span class="ref">({{ delimit $refs ", " | safeHTML }})</span></div>
+    <div class="cline c-3">Date: {{ $p.Date.Format "Mon 2 Jan 2006 15:04 MST" }} · {{ partial "event/where.html" $p }}{{ with $p.Params.guests }} · {{ . }} guests{{ end }}</div>
+    <article class="card">
+      <a class="thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="" loading="lazy"></a>
+      <div>
+        <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+        <div class="meta"><span>{{ $p.Params.kicker }}</span><span>{{ len $talks }} talks</span><span>{{ with $rec }}▶ {{ partial "duration.html" (int .minutes) }}{{ else }}● not recorded{{ end }}</span></div>
+        <div class="desc">{{ $p.Summary }}</div>
+        {{ partial "event/tags.html" $p }}
+        <div class="row">
+          {{- with $rec }}
+          <a class="btn sm primary" href="{{ $p.RelPermalink }}#watch"{{ if $.inline }} data-play="{{ .youtube }}" data-into="#rec-{{ $slug }}"{{ end }}>▶ watch</a>
+          {{- end }}
+          {{- with $p.Param "luma.url" }}
+          <a class="btn sm" href="{{ . }}" target="_blank" rel="noopener">luma ↗</a>
+          {{- end }}
+          {{- with $p.Params.slides }}
+          <a class="btn sm" href="{{ . }}" target="_blank" rel="noopener">slides ↗</a>
+          {{- end }}
+          {{- with $p.Params.code }}
+          <a class="btn sm" href="{{ . }}" target="_blank" rel="noopener">code ↗</a>
+          {{- end }}
+          <a class="btn sm" href="{{ $p.RelPermalink }}">details →</a>
+        </div>
+        {{- with $p.Params.agenda }}
+        <details class="out"><summary>genai show {{ $slug }} <span class="c-3"></span></summary>
+          {{ partial "event/agenda.html" (dict "page" $p "into" (cond $.inline (printf "#rec-%s" $slug) "")) }}
+        </details>
+        {{- end }}
+      </div>
+    </article>
+  </div>
+</div>

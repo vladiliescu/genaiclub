@@ -1,0 +1,2 @@
+{{- /* Event art from the page bundle (art.*), falling back to the logo. */ -}}
+{{- return (.Resources.GetMatch "art.*" | default (resources.Get "img/logo.png")) -}}

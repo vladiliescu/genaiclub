@@ -1,0 +1,4 @@
+{{- $t := int (.t | default 0) -}}
+{{- $u := printf "https://www.youtube.com/watch?v=%s" .id -}}
+{{- if gt $t 0 -}}{{- $u = printf "%s&t=%ds" $u $t -}}{{- end -}}
+{{- return $u -}}

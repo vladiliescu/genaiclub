@@ -1,0 +1,8 @@
+{{- /* Unique tags across recorded past events, newest first (used by the recordings filter). */ -}}
+{{- $tags := slice -}}
+{{- range (partialCached "events.html" site).past -}}
+  {{- if partial "event/recording.html" . -}}
+    {{- range .Params.tags -}}{{- if not (in $tags .) -}}{{- $tags = $tags | append . -}}{{- end -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tags -}}

@@ -1,0 +1,4 @@
+{{- /* minutes -> "2h 32m" */ -}}
+{{- $out := printf "%dm" . -}}
+{{- if ge . 60 -}}{{- $out = printf "%dh %02dm" (div . 60) (mod . 60) -}}{{- end -}}
+{{- return $out -}}

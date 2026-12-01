@@ -1,0 +1,4 @@
+{{- /* Agenda items that have speakers. */ -}}
+{{- $t := slice -}}
+{{- range .Params.agenda -}}{{- if .speakers -}}{{- $t = $t | append . -}}{{- end -}}{{- end -}}
+{{- return $t -}}

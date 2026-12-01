@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="crumbs"><a href="{{ site.Home.RelPermalink }}">~</a>/<span class="c-2">{{ .Section }}</span></div>
+<div class="ev-head" style="grid-template-columns:1fr">
+  <div>
+    <div class="prompt">:<span>~</span>$ ls {{ .Section }}/</div>
+    <h1>{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+    <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </div>
+</div>
+{{ end }}

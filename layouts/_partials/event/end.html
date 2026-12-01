@@ -1,0 +1,8 @@
+{{- /* End time: the event's date with its "ends" clock time (next day if earlier than the start). */ -}}
+{{- $start := .Date -}}
+{{- $end := $start.Add (time.ParseDuration "2h") -}}
+{{- with .Params.ends -}}
+  {{- $end = time.AsTime (printf "%sT%s:00" ($start.Format "2006-01-02") .) site.Params.timezone -}}
+  {{- if $end.Before $start -}}{{- $end = $end.AddDate 0 0 1 -}}{{- end -}}
+{{- end -}}
+{{- return $end -}}

@@ -1,0 +1,11 @@
+{{- /* Speaker card. dict "s" <speaker> "n" <talk count> */ -}}
+{{- $s := .s -}}
+<div class="person" id="sp-{{ $s.id }}" data-cmd="@{{ $s.name }}" data-cmd-group="{{ .n }} talk{{ if ne .n 1 }}s{{ end }}" data-cmd-kind="speaker">
+  {{- with $s.photo }}{{ with resources.Get (printf "speakers/%s" .) }}{{ $img := .Fill "128x128 webp Center" }}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $s.name }}" width="64" height="64" loading="lazy">
+  {{- end }}{{ else }}
+  <span class="ph" aria-hidden="true">{{ substr $s.name 0 1 }}</span>
+  {{- end }}
+  <div><b>{{ with $s.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $s.name }}</a>{{ else }}{{ $s.name }}{{ end }}</b><div class="k">{{ $s.title }}</div>
+    <div class="json"><span class="c-v">"talks"</span>: <span class="c-y">{{ .n }}</span>{{ if $s.host }}, <span class="c-v">"role"</span>: <span class="c-g">"host"</span>{{ end }}</div></div>
+</div>

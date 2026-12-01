@@ -1,0 +1,17 @@
+{{- $p := . -}}
+{{- $slug := $p.File.ContentBaseName -}}
+{{- $rec := partial "event/recording.html" $p -}}
+{{- $dur := partial "duration.html" (int $rec.minutes) -}}
+{{- $tags := slice }}{{ range $p.Params.tags }}{{ $tags = $tags | append (partial "tag-slug.html" .) }}{{ end -}}
+<article class="rec" data-tags="{{ delimit $tags "|" }}">
+  <div class="player" data-player id="rec-{{ $slug }}">
+    <img src="{{ partial "event/thumb.html" $p }}" alt="" loading="lazy" width="960" height="540">
+    <a class="play" href="{{ partial "yt.html" (dict "id" $rec.youtube) }}" target="_blank" rel="noopener" data-play="{{ $rec.youtube }}" aria-label="Play {{ $p.Title }}" data-cmd="play {{ $p.LinkTitle }}" data-cmd-group="▶ {{ $dur }}" data-cmd-kind="play"><span>▶ play</span></a>
+    <span class="len">{{ partial "clock.html" (mul (int $rec.minutes) 60) }}</span>
+  </div>
+  <div class="info">
+    <span class="c-3">{{ $p.Date.Format "2006-01-02" }} · {{ $p.Params.edition }}</span>
+    <h4><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h4>
+    {{ partial "event/chapters.html" (dict "page" $p "into" (printf "#rec-%s" $slug)) }}
+  </div>
+</article>

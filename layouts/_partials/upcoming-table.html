@@ -1,0 +1,21 @@
+{{- /* Upcoming events pane. Context: list of upcoming event pages. */ -}}
+<div class="pane">
+  <header><span>upcoming.tsv</span><span>{{ len . }} row{{ if ne (len .) 1 }}s{{ end }}</span></header>
+  {{- with . }}
+  <table class="tbl">
+    <thead><tr><th>date</th><th>event</th><th>where</th><th><span class="sr-only">actions</span></th></tr></thead>
+    <tbody>
+    {{- range . }}
+      <tr>
+        <td class="c-g when">{{ .Date.Format "2006-01-02" }}<br><span class="c-3">{{ .Date.Format "15:04 MST" }}</span></td>
+        <td><b><a href="{{ .RelPermalink }}">{{ .Title }}</a></b><br><span class="c-3">{{ .Params.status | default .Params.kicker }}</span></td>
+        <td class="c-2">{{ partial "event/where.html" . }}</td>
+        <td class="act">{{ partial "event/register.html" (dict "page" . "class" "btn sm") }} {{ partial "event/ics.html" (dict "page" .) }}</td>
+      </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  {{- else }}
+  <div class="empty"><b>0 rows.</b> Nothing scheduled right now. <a href="{{ site.Params.links.luma }}" target="_blank" rel="noopener">Follow the Luma calendar ↗</a> to hear about the next edition first.</div>
+  {{- end }}
+</div>

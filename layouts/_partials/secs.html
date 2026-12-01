@@ -1,0 +1,4 @@
+{{- /* "1:15:02" or "15:02" or 902 -> seconds */ -}}
+{{- $s := 0 -}}
+{{- range split (string .) ":" -}}{{- $s = add (mul $s 60) (int (float .)) -}}{{- end -}}
+{{- return $s -}}

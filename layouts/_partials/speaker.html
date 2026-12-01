@@ -1,0 +1,5 @@
+{{- /* Look up a speaker by id in data/speakers.yaml. */ -}}
+{{- $id := . -}}
+{{- $s := dict "id" $id "name" $id -}}
+{{- range where site.Data.speakers "id" $id -}}{{- $s = . -}}{{- else -}}{{- warnf "Unknown speaker id %q (add it to data/speakers.yaml)" $id -}}{{- end -}}
+{{- return $s -}}

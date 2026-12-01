@@ -1,0 +1,11 @@
+{{- /* Register button. Uses Luma's pop-up when the event has a Luma id and hasn't ended. */ -}}
+{{- $p := .page -}}
+{{- $cls := .class | default "btn primary sm" -}}
+{{- $id := $p.Param "luma.event_id" -}}
+{{- $url := $p.Param "luma.url" -}}
+{{- $label := .label | default (cond (or $id $url) "register" "notify me") -}}
+{{- if and $id (partial "event/is-upcoming.html" $p) -}}
+<a class="{{ $cls }}" href="https://luma.com/event/{{ $id }}" data-luma-action="checkout" data-luma-event-id="{{ $id }}">{{ $label }} ↗</a>
+{{- else -}}
+<a class="{{ $cls }}" href="{{ $url | default site.Params.links.luma }}" target="_blank" rel="noopener">{{ $label }} ↗</a>
+{{- end -}}

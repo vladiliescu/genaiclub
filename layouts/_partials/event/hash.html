@@ -1,0 +1,1 @@
+{{- return substr (printf "%08x" (hash.FNV32a .File.ContentBaseName)) 0 7 -}}

@@ -1,0 +1,4 @@
+{{- /* The recording map if it has a YouTube id, otherwise false. */ -}}
+{{- $r := false -}}
+{{- if .Param "recording.youtube" -}}{{- $r = .Params.recording -}}{{- end -}}
+{{- return $r -}}

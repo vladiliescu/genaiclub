@@ -1,0 +1,29 @@
+baseURL = "https://genaiclub.ro/"
+languageCode = "en"
+title = "GenAIClub.ro"
+timeZone = "Europe/Bucharest"
+# Upcoming events have future dates; Hugo skips those unless this is on.
+buildFuture = true
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "GenAIClub.ro: a Romanian community for Generative AI. Meetups, recordings, agendas and speakers."
+  timezone = "Europe/Bucharest"
+
+  [params.links]
+    luma = "https://luma.com/genaiclub-ro"
+    youtube = "https://www.youtube.com/@GenAIClub"
+    linkedin = "https://www.linkedin.com/company/genai-club-ro"
+    # Where the "propose a talk" / "host an edition" buttons point.
+    propose_talk = "https://www.linkedin.com/company/genai-club-ro"
+    host_edition = "https://www.linkedin.com/company/genai-club-ro"
+
+  [params.luma]
+    calendar_id = "cal-9QRCoQ4ZfVBrtwE"
+
+[imaging]
+  quality = 82
+
+[markup.goldmark.renderer]
+  unsafe = false

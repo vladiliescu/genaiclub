@@ -1,0 +1,4 @@
+{{- $p := .page -}}
+{{- with $p.OutputFormats.Get "calendar" -}}
+<a class="{{ $.class | default "btn sm" }}" href="{{ .RelPermalink }}" download="{{ $p.File.ContentBaseName }}.ics" data-cmd="add &quot;{{ $p.LinkTitle }}&quot; to calendar" data-cmd-group=".ics" data-cmd-kind="ics">+ .ics</a>
+{{- end -}}

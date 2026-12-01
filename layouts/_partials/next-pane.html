@@ -1,0 +1,32 @@
+{{- /* Hero "next event" pane. Context: the events dict. */ -}}
+{{- range first 1 .upcoming }}
+{{- $end := partial "event/end.html" . }}
+{{- $art := (partial "event/art.html" .).Fill "760x240 webp Center" }}
+<aside class="pane next-pane" aria-label="Next event">
+  <header><span>next.event</span><span class="badge live c-g">{{ .Params.status | default "scheduled" }}</span></header>
+  <div class="art"><img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt=""></div>
+  <div class="body" style="padding-top:0">
+    <span class="c-3">// {{ .Params.edition }}{{ with .Params.kicker }} · {{ . }}{{ end }}</span>
+    <h3><a href="{{ .RelPermalink }}" style="color:inherit">{{ .Title }}</a></h3>
+    <dl class="kv">
+      <dt>date</dt><dd>{{ .Date.Format "Monday, 2 January 2006" }}</dd>
+      <dt>time</dt><dd>{{ .Date.Format "15:04" }}–{{ $end.Format "15:04 MST" }}</dd>
+      <dt>where</dt><dd>{{ partial "event/where.html" . }}</dd>
+      <dt>cost</dt><dd class="c-g">free</dd>
+    </dl>
+    <div class="c-3" style="font-size:12px">T-minus</div>
+    <div class="cd" data-countdown="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-end="{{ $end.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 Jan 15:04" }}</div>
+    <div class="row">{{ partial "event/register.html" (dict "page" .) }}{{ partial "event/ics.html" (dict "page" .) }}</div>
+  </div>
+</aside>
+{{- else }}
+<aside class="pane next-pane" aria-label="Next event">
+  <header><span>next.event</span><span class="badge c-3">none scheduled</span></header>
+  <div class="body">
+    <span class="c-3">// $ luma events --upcoming → 0 rows</span>
+    <h3>The next edition is being planned.</h3>
+    <p class="c-2">Follow the calendar on Luma and you'll hear about it first. Or make it happen: propose a talk.</p>
+    <div class="row"><a class="btn primary sm" href="{{ site.Params.links.luma }}" target="_blank" rel="noopener">follow on luma ↗</a><a class="btn sm" href="{{ site.Home.RelPermalink }}#readme">propose a talk</a></div>
+  </div>
+</aside>
+{{- end }}

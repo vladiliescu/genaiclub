@@ -1,0 +1,23 @@
+{{- $ev := partialCached "events.html" site -}}
+{{- $counts := partialCached "speaker-counts.html" site -}}
+<div class="pal-bg" id="pal-bg" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal">
+    <input id="pal-in" placeholder="> type a command, talk, speaker or tag…" autocomplete="off" spellcheck="false" aria-label="Command" aria-controls="pal-list">
+    <ul id="pal-list" role="listbox"></ul>
+  </div>
+</div>
+{{- /* Extra palette entries. Elements earlier in the page win when labels repeat. */}}
+<div hidden>
+  <a href="{{ site.Params.links.propose_talk }}" target="_blank" rel="noopener" data-cmd="propose a talk" data-cmd-group="link" data-cmd-kind="link"></a>
+  <a href="{{ site.Params.links.host_edition }}" target="_blank" rel="noopener" data-cmd="host an edition" data-cmd-group="link" data-cmd-kind="link"></a>
+  {{- range $ev.all.Reverse }}
+  <a href="{{ .RelPermalink }}" data-cmd="show {{ .LinkTitle }}" data-cmd-group="{{ .Date.Format "2006-01-02" }}" data-cmd-kind="event"></a>
+  {{- end }}
+  {{- range partialCached "tags.html" site }}
+  {{- $t := partial "tag-slug.html" . }}
+  <a href="{{ site.Home.RelPermalink }}?tag={{ $t | urlquery }}#recordings" data-tag="{{ $t }}" data-cmd="filter recordings --tag {{ $t }}" data-cmd-group="tag" data-cmd-kind="tag"></a>
+  {{- end }}
+  {{- range site.Data.speakers }}{{ $n := index $counts .id | default 0 }}
+  <a href="{{ site.Home.RelPermalink }}#sp-{{ .id }}" data-cmd="@{{ .name }}" data-cmd-group="{{ $n }} talk{{ if ne $n 1 }}s{{ end }}" data-cmd-kind="speaker"></a>
+  {{- end }}
+</div>

@@ -1,0 +1,11 @@
+{{- /* All event pages, split by whether they've ended. Call with partialCached "events.html" site. */ -}}
+{{- $all := (where site.RegularPages "Section" "events").ByDate -}}
+{{- $up := slice -}}
+{{- $past := slice -}}
+{{- range $all -}}
+  {{- if (partial "event/end.html" .).After now -}}{{- $up = $up | append . -}}{{- end -}}
+{{- end -}}
+{{- range $all.Reverse -}}
+  {{- if not ((partial "event/end.html" .).After now) -}}{{- $past = $past | append . -}}{{- end -}}
+{{- end -}}
+{{- return dict "all" $all "upcoming" $up "past" $past -}}
