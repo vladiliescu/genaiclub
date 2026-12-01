@@ -5,7 +5,7 @@ edition: "Winter '26"
 season: winter
 date: 2026-12-15T18:30:00
 ends: "21:00"
-draft: false
+draft: true
 location: online
 venue:
   name: YouTube Live
