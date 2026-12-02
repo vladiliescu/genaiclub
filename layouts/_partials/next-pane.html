@@ -2,7 +2,7 @@
 {{- range first 1 .upcoming }}
 {{- $end := partial "event/end.html" . }}
 {{- $art := (partial "event/art.html" .).Fill "760x240 webp Center" }}
-<aside class="pane next-pane" aria-label="Next event">
+<aside id="next" class="pane next-pane" aria-label="Next event">
   <header><span>next.event</span><span class="badge live c-g">{{ .Params.status | default "scheduled" }}</span></header>
   <div class="art"><img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt=""></div>
   <div class="body" style="padding-top:0">
@@ -17,16 +17,17 @@
     <div class="c-3" style="font-size:12px">T-minus</div>
     <div class="cd" data-countdown="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-end="{{ $end.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 Jan 15:04" }}</div>
     <div class="row">{{ partial "event/register.html" (dict "page" .) }}{{ partial "event/ics.html" (dict "page" .) }}</div>
+    {{- if gt (len $.upcoming) 1 }}
+    <p><a href="{{ (site.GetPage "/events").RelPermalink }}#next">All upcoming events →</a></p>
+    {{- end }}
   </div>
 </aside>
 {{- else }}
-<aside class="pane next-pane" aria-label="Next event">
+<aside id="next" class="pane next-pane" aria-label="Next event">
   <header><span>next.event</span><span class="badge c-3">none scheduled</span></header>
   <div class="body">
-    <span class="c-3">// $ luma events --upcoming → 0 rows</span>
     <h3>The next edition is being planned.</h3>
-    <p class="c-2">Follow the calendar on Luma and you'll hear about it first. Or make it happen: propose a talk.</p>
-    <div class="row"><a class="btn primary sm" href="{{ site.Params.links.luma }}" target="_blank" rel="noopener">follow on luma ↗</a><a class="btn sm" href="{{ site.Home.RelPermalink }}#readme">propose a talk</a></div>
+    <p class="c-2">We'll announce the date here once it's confirmed.</p>
   </div>
 </aside>
 {{- end }}

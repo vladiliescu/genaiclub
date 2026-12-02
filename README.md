@@ -41,8 +41,10 @@ The `<id>` (folder name) becomes the URL: `/events/spring-2027/`.
 
 There is no switch to flip: an event is **upcoming** until its end time (`date` + `ends`) has passed, then it moves to the past log automatically. The site rebuilds every night, and the countdown flips to "live now" / "ended" in the browser in the meantime.
 
+The homepage features the earliest upcoming event; `/events/` lists all upcoming dates. Listings come from the Markdown files, not a live Luma feed. Luma handles subscriptions and registration.
+
 - **Hide an event** (cancelled, not ready yet): `draft: true`. It disappears from every page, the palette and the calendar files.
-- **No upcoming event?** The "next" section shows a "nothing scheduled" message with a link to the Luma calendar.
+- **No upcoming event?** The hero card shows a planning message. The hero's "Get event updates" button and the footer's calendar link still open the Luma calendar.
 - `status:` sets the line shown on upcoming events, e.g. `Registration open` or `Speakers being confirmed`.
 
 ## Agenda

@@ -9,7 +9,6 @@
 {{- /* Extra palette entries. Elements earlier in the page win when labels repeat. */}}
 <div hidden>
   <a href="{{ site.Params.links.propose_talk }}" target="_blank" rel="noopener" data-cmd="propose a talk" data-cmd-group="link" data-cmd-kind="link"></a>
-  <a href="{{ site.Params.links.host_edition }}" target="_blank" rel="noopener" data-cmd="host an edition" data-cmd-group="link" data-cmd-kind="link"></a>
   {{- range $ev.all.Reverse }}
   <a href="{{ .RelPermalink }}" data-cmd="show {{ .LinkTitle }}" data-cmd-group="{{ .Date.Format "2006-01-02" }}" data-cmd-kind="event"></a>
   {{- end }}

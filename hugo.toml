@@ -15,12 +15,8 @@ disableKinds = ["taxonomy", "term"]
     luma = "https://luma.com/genaiclub-ro"
     youtube = "https://www.youtube.com/@GenAIClub"
     linkedin = "https://www.linkedin.com/company/genai-club-ro"
-    # Where the "propose a talk" / "host an edition" buttons point.
+    # Where the "propose a talk" button points.
     propose_talk = "https://www.linkedin.com/company/genai-club-ro"
-    host_edition = "https://www.linkedin.com/company/genai-club-ro"
-
-  [params.luma]
-    calendar_id = "cal-9QRCoQ4ZfVBrtwE"
 
 [imaging]
   quality = 82
